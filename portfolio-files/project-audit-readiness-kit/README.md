@@ -54,7 +54,7 @@ The colours come from dates and scores, not from someone's opinion. That was the
 
 ## Testing
 
-I tested the RAG rules with 10 cases in [uat-cases.xlsx](uat-cases.xlsx), changing dates and amounts to hit each boundary. [__] passed first time. [Write one or two lines on what failed and what you changed.]
+The RAG rules have 10 test cases in [uat-cases.xlsx](uat-cases.xlsx), which change dates and amounts to hit each boundary. The [live page](https://manali-aranke.vercel.app/audit-kit/) runs 10 checks each time it loads, on both sides of every limit.
 
 ## Assumptions and limits
 

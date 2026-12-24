@@ -29,4 +29,4 @@ def html():
         link=f'<a href="{case}/" aria-label="{CASE[case]} case study, for {n}">{CASE[case]}</a>' if case else ''
         rows+=f'<tr><th scope="row">{n}<span>{why}</span></th><td class="w">{where}</td><td class="k">{link}</td></tr>\n'
     return f'''<table class="skills"><caption class="sr">Skills, with the employer and role where each was used</caption><thead>{head}</thead><tbody>
-{rows}</tbody></table><p class="small">12 skills, each with the employer and the role where it was used.</p>'''
+{rows}</tbody></table>'''

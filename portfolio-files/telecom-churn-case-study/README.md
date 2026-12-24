@@ -5,7 +5,7 @@ Self-initiated case study using public sample data ([IBM Telco Customer Churn on
 ## At a glance
 
 - **My role:** business analyst. I did the analysis, process design, requirements, rules, testing and dashboard.
-- **What I made:** process map, 7 user stories, 11 UAT cases, a risk score, a cut-off decision, offer rules and a [live page](https://manali-aranke.vercel.app/customer-churn/) that shows them
+- **What I made:** process map, 7 user stories, 11 UAT cases, a risk score, a cut-off decision, offer rules and a [live page](https://manaliaranke.vercel.app/customer-churn/) that shows them
 - **Result:** 1,669 current customers score High risk, which is too many to call. Moving the cut-off to 7 points gives a call list of 366, and 66.8% of all customers with those scores had left.
 
 ## The problem
@@ -53,7 +53,7 @@ The offer rules are in [retention-offer-rules.md](retention-offer-rules.md).
 
 ## Live page
 
-The drivers, the score and the call list are on the live page: https://manali-aranke.vercel.app/customer-churn/
+The drivers, the score and the call list are on the live page: https://manaliaranke.vercel.app/customer-churn/
 
 Moving the cut-off shows what the team gains and what it costs them.
 

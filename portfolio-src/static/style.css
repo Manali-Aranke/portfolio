@@ -240,20 +240,17 @@ h2::before{content:"";display:block;width:44px;height:3px;background:#b08a4f;mar
 .skills+.small{margin-top:14px}
 @media(max-width:900px){.skills,.skills tbody,.skills tbody tr,.skills tbody th,.skills td{display:block}.skills thead{display:none}.skills tbody tr{padding:16px 0;border-bottom:1px solid #3a6b5a}.skills tbody th,.skills td{padding:0;border:0}.skills .w,.skills .k{margin-top:10px}.skills .k:empty{display:none}.skills .k a::before{content:"Case study: "}}
 @media(max-width:480px){.skills .w p{grid-template-columns:1fr;gap:4px}}
-/* why hire me: numbers, a full paragraph, four reasons, and the hero's email and LinkedIn links */
+/* why hire me: a full paragraph and four reasons beside the photo, and the hero's email and LinkedIn links */
 .why h2::before{content:""}
 .why .wrap{grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr)}
-.why .tale{align-self:center}
+.why .tale{align-self:start}
 .why .side .off{margin-top:clamp(30px,3vw,40px)}
 .why .lead{margin-top:22px;max-width:none}
-.nums{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin:22px 0 0;padding:0 0 26px;border-bottom:1px solid #d3c8ae}
-.nums li{font-size:15.5px;line-height:1.35;color:var(--soft)}
-.nums strong{display:block;font-size:clamp(28px,3.1vw,42px);line-height:1;font-stretch:108%;color:var(--brand);margin-bottom:8px;white-space:nowrap}
-.reasons{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:0}
+.reasons{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0 0;padding:0}
 .reasons li{background:#fff;border-radius:12px;padding:20px 22px 24px;border-top:4px solid #b08a4f;box-shadow:0 0 0 1px var(--edge)}
 .reasons h3{font-size:19px;line-height:1.25;color:var(--brand);margin:0 0 8px}
 .reasons p{font-size:16px;line-height:1.5;margin:0}
 .btns .txt{align-self:center;padding:10px 4px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1000px){.why .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.reasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.why .wrap{grid-template-columns:minmax(0,1fr)}.why .tale{order:1}.reasons{order:2}.why .side{order:3}}
-@media(max-width:560px){.reasons{grid-template-columns:minmax(0,1fr)}.nums{gap:18px 20px}}
+@media(max-width:1000px){.why .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media(max-width:720px){.why .wrap{grid-template-columns:minmax(0,1fr)}.why .tale{order:1}.why .side{order:2}}
+@media(max-width:560px){.reasons{grid-template-columns:minmax(0,1fr)}}

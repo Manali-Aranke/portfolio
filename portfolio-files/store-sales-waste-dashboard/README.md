@@ -5,7 +5,7 @@ Self-initiated case study with synthetic data for a made-up chain of 8 grocery s
 ## At a glance
 
 - **My role:** business analyst. I did the process design, KPI definitions, requirements, testing and dashboard.
-- **What I made:** process map, KPI definitions, 7 user stories, 12 UAT cases and a dashboard, which is on the [live page](https://manali-aranke.vercel.app/store-waste/)
+- **What I made:** process map, KPI definitions, 7 user stories, 12 UAT cases and a dashboard, which is on the [live page](https://manaliaranke.vercel.app/store-waste/)
 - **Result:** the dashboard shows one store wasting 10.4% of its sales, twice the chain average, and which lines to act on first
 
 ## The problem
@@ -49,7 +49,7 @@ Waste % is green under 5%, amber from 5% to 7%, and red over 7%. These targets a
 
 ## Dashboard
 
-The dashboard is on the live page: https://manali-aranke.vercel.app/store-waste/
+The dashboard is on the live page: https://manaliaranke.vercel.app/store-waste/
 
 It opens on the latest week, because that's what a store manager needs on a Monday. Picking a store shows its own waste lines.
 

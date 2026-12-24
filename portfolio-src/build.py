@@ -23,12 +23,19 @@ for p in sorted((SRC/'pages').glob('*.html')):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}style.css?v={v}"></head>
 <body data-root="{r}"><a class="skip" href="#main">Skip to the page</a>
-<header class="top"><div class="wrap"><a class="me" href="{r or './'}">Manali Aranke</a><a class="hide" href="{r}#about">About</a><a class="hide" href="{r}#skills">Skills</a><a class="hide" href="{r}#experience">Experience</a><a class="hide" href="{r}#work">Projects</a><a href="#contact">Contact</a><a class="btn" href="{r}files/Manali_Aranke_CV.pdf">CV</a></div></header>
+<header class="top"><div class="wrap"><a class="me" href="{r or './'}">Manali Aranke</a><a class="hide" href="{r}#about">About</a><a class="hide" href="{r}#services">Services</a><a class="hide" href="{r}#experience">Experience</a><a class="hide" href="{r}#work">Projects</a><a class="hide wide" href="{r}#education">Education</a><a class="hide wide" href="{r}#testimonials">Testimonials</a><a href="#contact">Contact</a><a class="btn" href="{r}files/Manali_Aranke_CV.pdf">CV</a></div></header>
 <main id="main"><noscript><p>The charts on this page need JavaScript. The text works without it.</p></noscript>
 {body}</main>
-<footer class="band plum" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I'm looking for business analyst roles first, and I'm open to product analyst and program manager roles. Email is quickest.</p>
-<p class="mail"><a href="mailto:manali.aranke56@gmail.com">manali.aranke56@gmail.com</a></p>
-<ul><li><a href="https://www.linkedin.com/in/manaliaranke">LinkedIn</a></li><li><a href="{r}files/Manali_Aranke_CV.pdf">CV (PDF)</a></li></ul></div></footer>
+<footer class="band plum sec" id="contact"><div class="wrap"><h2>Get in touch</h2>
+<div class="reach"><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><div><span>Email</span><a href="mailto:manali.aranke56@gmail.com">manali.aranke56@gmail.com</a></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/manaliaranke">linkedin.com/in/manaliaranke</a></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><span>Location</span>Nagpur, India. Open to relocating</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><div><span>Open to</span>Business Analyst, Product Analyst and Program Manager roles</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><span>Notice period</span>15 days or less</div></li>
+</ul>
+<div class="btns"><a class="btn on" href="mailto:manali.aranke56@gmail.com">Email me</a><a class="btn" href="{r}files/Manali_Aranke_CV.pdf">Download CV (PDF)</a></div></div>
+<p class="copy">&copy; 2026 Manali Aranke</p></div></footer>
 {js}</body></html>
 '''
     assert not re.search(r'\[_+\]|TODO|(?<!\d)[6-9]\d{9}(?!\d)|\+91|\+44',html), p

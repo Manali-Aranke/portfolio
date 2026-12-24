@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer churn case study | Manali Aranke</title><meta name="description" content="Product analyst case study on 7,043 broadband customers: what drives churn, a risk score anyone can check by hand, and where to set the cut-off for the call list.">
+<link rel="canonical" href="https://manali-aranke.vercel.app/customer-churn/"><meta property="og:type" content="website"><meta property="og:title" content="Customer churn case study | Manali Aranke"><meta property="og:description" content="Product analyst case study on 7,043 broadband customers: what drives churn, a risk score anyone can check by hand, and where to set the cut-off for the call list."><meta property="og:url" content="https://manali-aranke.vercel.app/customer-churn/"><meta property="og:image" content="https://manali-aranke.vercel.app/img/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102f27">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=ff6fd32c"></head>
+<body data-root="../"><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="me" href="../">Manali Aranke</a><a class="hide" href="../#about">About</a><a class="hide" href="../#skills">Skills</a><a class="hide" href="../#experience">Experience</a><a class="hide" href="../#work">Projects</a><a href="#contact">Contact</a><a class="btn" href="../files/Manali_Aranke_CV.pdf">CV</a></div></header>
+<main id="main"><noscript><p>The charts on this page need JavaScript. The text works without it.</p></noscript>
+<section class="band plum chero"><div class="wrap"><div class="ctop"><div>
+<span class="role" style="background:#fff;color:var(--brand)">Product analyst</span>
+<h1 style="max-width:19ch">Which customers should a retention team call first?</h1>
+<p class="lead">Start with the 366 customers who score 7 or 8. Of all customers with those scores, 66.8% had left. A wider list of 1,669 finds more leavers, but it's a third of the customer base and the team can't call that many.</p>
+</div>
+<div class="fig"><h4>Customers on the call list</h4><strong>366</strong><div class="ba"><span>5 points and up</span><i><b style="width:100%"></b></i><em>1,669</em><span>7 points and up</span><i><b class="now" style="width:21.9%"></b></i><em>366</em></div></div></div>
+<ul class="facts"><li><b>Data</b>IBM's public telecom sample, 7,043 customers. The company isn't real.</li><li><b>What's here</b>Churn drivers, a risk score, a cut-off decision, offer rules, 10 test cases</li><li><b>Why this one</b>I worked on BT accounts at Tech Mahindra, so telecom is familiar ground.</li></ul>
+</div></section>
+<section class="short"><div class="wrap"><div><h2>The problem</h2><p>The company hears about a problem when the customer rings to cancel.</p></div><div><h2>What I decided</h2><p>Move the cut-off from 5 points to 7. Keep the score to five yes or no questions, so a team leader can explain it.</p></div><div><h2>What it shows</h2><p>The call list drops from 1,669 customers to 366, and two in three customers with those scores had left.</p></div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>Choose the cut-off</h2>
+<p style="margin-top:14px">Every customer gets 0 to 8 points. The team calls everyone at or above the cut-off. Move it to see what the team gains and what it costs them.</p>
+<div class="panel">
+<label for="cut" style="font-weight:600;font-size:18px">Call customers with <span id="cutLab"></span></label>
+<input type="range" id="cut" min="1" max="8" value="7" step="1">
+<div class="kpis" id="kpis" style="margin-top:16px" aria-live="polite"></div>
+<h3>Share of customers who left, by score</h3><p class="small">Dark bars are on the call list</p>
+<div class="cut" id="bars"></div><div class="axis" id="axis"></div>
+<h3 style="margin-top:30px">What they'd be offered</h3><p class="small">One offer per customer, from fixed rules. The first rule that matches wins.</p><div class="bars nt" id="offers"></div>
+</div></div></section>
+
+<section class="band pink"><div class="wrap">
+<h2>What drives customers to leave</h2>
+<p style="margin-top:14px">Overall, 26.5% of customers left. These five things show the widest gaps, so they became the score.</p>
+<div class="grid2" id="drivers" style="margin-top:28px"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>The score</h2><p style="margin-top:14px">I kept it to five yes or no questions. A team leader can explain any score in one sentence.</p>
+<table style="margin-top:14px"><thead><tr><th>If the customer</th><th class="num">Points</th></tr></thead><tbody><tr><td>has a month-to-month contract</td><td class="num">3</td></tr><tr><td>joined in the last 12 months</td><td class="num">2</td></tr><tr><td>has fibre internet</td><td class="num">1</td></tr><tr><td>has internet but no tech support</td><td class="num">1</td></tr><tr><td>pays by electronic check</td><td class="num">1</td></tr></tbody></table></div>
+<div><h2>The offer rules</h2><p style="margin-top:14px">High is 5 points or more, Medium is 3 or 4.</p>
+<table style="margin-top:14px"><thead><tr><th>Customer</th><th>Offer</th></tr></thead><tbody><tr><td>Two-year contract</td><td>None, they're already tied in</td></tr><tr><td>High, month-to-month, first 12 months</td><td>12-month contract with 10% off</td></tr><tr><td>High or Medium, fibre, no tech support</td><td>6 months of free tech support</td></tr><tr><td>High or Medium, pays by electronic check</td><td>$5 credit for automatic payment</td></tr><tr><td>Medium, month-to-month, over 24 months</td><td>One-year contract at a fixed price</td></tr><tr><td>Everyone else</td><td>None</td></tr></tbody></table>
+<p class="small" style="margin-top:12px">A customer who says no isn't called again for 90 days. No discount goes above 15% of the monthly charge.</p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>How the process changes</h2>
+<p style="margin-top:14px">Before, the company heard about a problem when the customer rang to cancel. After, the team calls first, with one clear offer.</p>
+<div class="map scroll" tabindex="0"><img src="../img/process-customer-churn.png" width="1633" height="1054" alt="Swimlane map. Before: the customer calls to cancel, the agent offers a discount only if pushed, and leavers are counted at month end. After: every customer gets a weekly risk score, the retention team calls with one offer, and take-up is reviewed monthly."></div>
+</div></section>
+
+<section class="band pink"><div class="wrap two">
+<div><h2>Requirements</h2><p style="margin-top:14px">The three that matter most, out of seven.</p>
+<div style="margin-top:18px">
+<details class="story" open><summary>Score every current customer (Must)</summary><p>As a retention manager, I want every current customer to have a risk score, so that the team calls the right people first.</p><ul><li>Points follow the table on this page, from 0 to 8</li><li>Only customers who haven't left go on the call list</li><li>The points for each question can be seen for any customer</li></ul></details>
+<details class="story"><summary>One offer per customer (Must)</summary><p>As a retention agent, I want one suggested offer per customer, picked by fixed rules, so that customers are treated the same whoever calls.</p><ul><li>Rules are checked in order and the first match wins</li><li>Two-year customers never get an offer</li></ul></details>
+<details class="story"><summary>Revenue at risk (Should)</summary><p>As a finance analyst, I want the monthly charges of everyone on the call list, so that I can compare it with what the offers cost.</p><ul><li>Adds up monthly charges for current customers at or above the cut-off</li></ul></details>
+</div></div>
+<div><h2>Tests</h2><p style="margin-top:14px">These cases run in your browser each time the page loads. Expected values were worked out separately from the source file.</p><p><strong id="testSum"></strong></p><div class="scroll" tabindex="0"><table><thead><tr><th>Check</th><th>Expected</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table></div></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>Limits, and what I'd do next</h2><ul style="margin-top:18px"><li>The score was set and checked on the same customers, so it will look a bit better here than in real life. I'd test it on a later month first.</li><li>The sample has no complaints, faults or call history. I'd add those before a real launch.</li><li>I'd call half of the list and leave the other half alone, to see whether the calls make a difference.</li><li>From 7 points up, everyone gets the same offer, so a first trial would test one thing at a time.</li><li>The offer values are my own examples. Finance would need to agree them.</li></ul>
+<p class="small" style="margin-top:16px">Data: <a href="https://github.com/IBM/telco-customer-churn-on-icp4d">IBM Telco Customer Churn sample</a>, Apache 2.0 licence. This page uses grouped counts only.</p></div>
+<nav class="next" aria-label="Other case studies"><h2 style="margin-bottom:18px">More case studies</h2><a href="../store-waste/">One store wastes twice as much food as the rest<span>Business analyst</span></a><a href="../audit-kit/">A project status that nobody can argue with<span>Program manager</span></a></nav>
+</div></section>
+</main>
+<footer class="band plum" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I'm looking for business analyst roles first, and I'm open to product analyst and program manager roles. Email is quickest.</p>
+<p class="mail"><a href="mailto:manali.aranke56@gmail.com">manali.aranke56@gmail.com</a></p>
+<ul><li><a href="https://www.linkedin.com/in/manaliaranke">LinkedIn</a></li><li><a href="../files/Manali_Aranke_CV.pdf">CV (PDF)</a></li></ul></div></footer>
+<script defer src="../js/base.js?v=ff6fd32c"></script>
+<script defer src="../js/tests.js?v=ff6fd32c"></script>
+<script defer src="../js/churn-page.js?v=ff6fd32c"></script>
+</body></html>

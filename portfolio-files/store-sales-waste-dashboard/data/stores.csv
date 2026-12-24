@@ -1,0 +1,9 @@
+StoreID,StoreName,Area,StoreSize
+S01,Riverside,North,Large
+S02,Market Street,North,Medium
+S03,Station Road,North,Small
+S04,Hillview,South,Large
+S05,Lakeside,South,Medium
+S06,Old Town,South,Small
+S07,Park Lane,East,Medium
+S08,Canal Side,East,Small

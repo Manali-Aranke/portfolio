@@ -5,8 +5,8 @@ Self-initiated case study using public sample data ([IBM Telco Customer Churn on
 ## At a glance
 
 - **My role:** business analyst. I did the analysis, process design, requirements, rules, testing and dashboard.
-- **What I made:** process map, 7 user stories, 11 UAT cases, a risk score, offer rules and a Power BI dashboard
-- **Result:** [__] current customers flagged as High risk, paying $[__] a month between them, each with one clear offer
+- **What I made:** process map, 7 user stories, 11 UAT cases, a risk score, a cut-off decision, offer rules and a [live page](https://manali-aranke.vercel.app/customer-churn/) that shows them
+- **Result:** 1,669 current customers score High risk, which is too many to call. Moving the cut-off to 7 points gives a call list of 366, and 66.8% of all customers with those scores had left.
 
 ## The problem
 
@@ -22,8 +22,8 @@ I wanted to answer two questions:
 - Mapped the cancellation process as it is today and how it could work
 - Designed a simple risk score from 0 to 8 points that anyone can check by hand
 - Wrote offer rules so each customer gets one offer, picked in a fixed order
-- Wrote 7 user stories with acceptance criteria and 11 UAT test cases, then tested my dashboard against them
-- Built a Power BI dashboard with an overview, the main churn drivers and a weekly call list
+- Wrote 7 user stories with acceptance criteria and 11 UAT test cases
+- Built a live page with the main churn drivers, the score and the call list at any cut-off
 
 ## Process: before and after
 
@@ -31,11 +31,11 @@ I wanted to answer two questions:
 
 ## What the data shows
 
-- Customers on month-to-month contracts left at [__]%, against [__]% on two-year contracts.
-- In their first year, [__]% of customers left. After four years, only [__]% did.
-- Fibre customers left at [__]%, against [__]% on DSL.
-- Customers without tech support left at [__]%, against [__]% with it.
-- [__] current customers score as High risk. Together they pay $[__] a month.
+- Customers on month-to-month contracts left at 42.7%, against 2.8% on two-year contracts.
+- In their first year, 47.4% of customers left. After four years, only 9.5% did.
+- Fibre customers left at 41.9%, against 19.0% on DSL.
+- Customers without tech support left at 41.6%, against 15.2% with it.
+- 1,669 current customers score as High risk. Together they pay $106,738 a month.
 
 ## Risk score
 
@@ -51,13 +51,15 @@ High risk is 5 points or more, Medium is 3 or 4, Low is 0 to 2. I kept it simple
 
 The offer rules are in [retention-offer-rules.md](retention-offer-rules.md).
 
-## Dashboard
+## Live page
 
-![Overview page](dashboard/overview.png)
+The drivers, the score and the call list are on the live page: https://manali-aranke.vercel.app/customer-churn/
+
+Moving the cut-off shows what the team gains and what it costs them.
 
 ## Testing
 
-11 test cases in [uat-cases.xlsx](uat-cases.xlsx). [__] passed first time. [Write one or two lines on what failed and what you changed.]
+11 UAT cases are written out in [uat-cases.xlsx](uat-cases.xlsx), with steps and expected results. The live page runs 10 checks each time it loads, with expected values worked out separately from the source file.
 
 ## Assumptions and limits
 
@@ -77,9 +79,8 @@ The offer rules are in [retention-offer-rules.md](retention-offer-rules.md).
 |---|---|
 | process.png, process.drawio | Before and after process map (the .drawio file opens in draw.io) |
 | user-stories.md | 7 user stories with acceptance criteria |
-| uat-cases.xlsx | 11 test cases and results |
+| uat-cases.xlsx | 11 test cases with steps and expected results |
 | retention-offer-rules.md | Risk score, offer rules and worked examples |
-| dashboard-plan.md | How the dashboard is built: data prep, measures and pages |
-| dashboard/ | Screenshots and the Power BI file |
+| dashboard-plan.md | Plan for building the dashboard in Power BI: data prep, measures and pages |
 
-**Tools:** Power BI Desktop, Excel, draw.io
+**Tools:** Excel, draw.io, HTML and JavaScript (for the live page)

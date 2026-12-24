@@ -1,4 +1,6 @@
-# How the dashboard is built
+# Dashboard plan for Power BI
+
+This is a plan for building the dashboard in Power BI. The dashboard on the live site is built in HTML and JavaScript.
 
 ## 1. Data
 

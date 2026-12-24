@@ -1,7 +1,7 @@
 """Builds the static site: wraps each page in the shared header and footer.   python build.py"""
 import re,shutil,pathlib,hashlib,sys
 sys.path.insert(0,str(pathlib.Path(__file__).parent)); import skills
-SRC=pathlib.Path(__file__).parent; OUT=SRC.parent/'portfolio-site'; URL='https://manali-aranke.vercel.app'
+SRC=pathlib.Path(__file__).parent; OUT=SRC.parent/'portfolio-site'; URL='https://manaliaranke.vercel.app'
 KIT=SRC.parent/'portfolio-files'
 for d in ('js',): shutil.copytree(SRC/'static'/d,OUT/d,dirs_exist_ok=True)
 for f in (SRC/'static').glob('*.*'): shutil.copy(f,OUT/f.name)

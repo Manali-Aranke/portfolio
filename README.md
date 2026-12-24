@@ -4,15 +4,15 @@ AI Business Analyst and Process Consultant. 7+ years of business analysis, proce
 
 This repository holds my portfolio site and the working files behind its three case studies.
 
-**Live site:** https://manali-aranke.vercel.app
+**Live site:** https://manaliaranke.vercel.app
 
 ## Case studies
 
 | Case study | Role | The question it answers | Working files |
 |---|---|---|---|
-| [One store wastes twice as much food as the rest](https://manali-aranke.vercel.app/store-waste/) | Business analyst | Which stores and product lines waste the most, and what should a store manager see on a Monday? | [store-sales-waste-dashboard](portfolio-files/store-sales-waste-dashboard) |
-| [Which customers should a retention team call first?](https://manali-aranke.vercel.app/customer-churn/) | Product analyst | Who is most likely to leave, and what one offer should the team make? | [telecom-churn-case-study](portfolio-files/telecom-churn-case-study) |
-| [A project status that nobody can argue with](https://manali-aranke.vercel.app/audit-kit/) | Program manager | How can every status colour come from a date, an amount or a count? | [project-audit-readiness-kit](portfolio-files/project-audit-readiness-kit) |
+| [One store wastes twice as much food as the rest](https://manaliaranke.vercel.app/store-waste/) | Business analyst | Which stores and product lines waste the most, and what should a store manager see on a Monday? | [store-sales-waste-dashboard](portfolio-files/store-sales-waste-dashboard) |
+| [Which customers should a retention team call first?](https://manaliaranke.vercel.app/customer-churn/) | Product analyst | Who is most likely to leave, and what one offer should the team make? | [telecom-churn-case-study](portfolio-files/telecom-churn-case-study) |
+| [A project status that nobody can argue with](https://manaliaranke.vercel.app/audit-kit/) | Program manager | How can every status colour come from a date, an amount or a count? | [project-audit-readiness-kit](portfolio-files/project-audit-readiness-kit) |
 
 Each case study has a before and after process map, user stories with acceptance criteria, and test cases. The live pages run their checks in the browser each time they load.
 
@@ -49,4 +49,4 @@ Vercel serves the `portfolio-site` folder and deploys on every commit to `main` 
 
 - Email: manali.aranke56@gmail.com
 - LinkedIn: https://www.linkedin.com/in/manaliaranke
-- CV: https://manali-aranke.vercel.app/files/Manali_Aranke_CV.pdf
+- CV: https://manaliaranke.vercel.app/files/Manali_Aranke_CV.pdf

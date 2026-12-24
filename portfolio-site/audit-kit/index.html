@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit-readiness kit | Manali Aranke</title><meta name="description" content="Program management case study: a 13-week IT project with a milestone plan, RAID log and audit evidence, where every status colour comes from a rule.">
+<link rel="canonical" href="https://manali-aranke.vercel.app/audit-kit/"><meta property="og:type" content="website"><meta property="og:title" content="Audit-readiness kit | Manali Aranke"><meta property="og:description" content="Program management case study: a 13-week IT project with a milestone plan, RAID log and audit evidence, where every status colour comes from a rule."><meta property="og:url" content="https://manali-aranke.vercel.app/audit-kit/"><meta property="og:image" content="https://manali-aranke.vercel.app/img/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102f27">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=ff6fd32c"></head>
+<body data-root="../"><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="me" href="../">Manali Aranke</a><a class="hide" href="../#about">About</a><a class="hide" href="../#skills">Skills</a><a class="hide" href="../#experience">Experience</a><a class="hide" href="../#work">Projects</a><a href="#contact">Contact</a><a class="btn" href="../files/Manali_Aranke_CV.pdf">CV</a></div></header>
+<main id="main"><noscript><p>The charts on this page need JavaScript. The text works without it.</p></noscript>
+<section class="band plum chero"><div class="wrap"><div class="ctop"><div>
+<span class="role" style="background:#fff;color:var(--brand)">Program manager</span>
+<h1 style="max-width:18ch">A project status that nobody can argue with</h1>
+<p class="lead">At week 8 this project is Amber. Go-live has moved by a week, spend is 5.5% over plan, and two documents are missing from the audit file. Every colour comes from a date, an amount or a count.</p>
+</div>
+<div class="fig"><h4>Week 8 of 13</h4><strong>Amber</strong><table><tr><td>Go-live</td><td>One week late</td></tr><tr><td>Spend</td><td>5.5% over plan</td></tr><tr><td>Audit file</td><td>2 documents missing</td></tr></table></div></div>
+<ul class="facts"><li><b>Project</b>A made-up company of 450 staff moves IT support from a shared mailbox to a ticketing tool</li><li><b>Size</b>13 weeks, from 2 March 2026, with a £60,000 budget</li><li><b>Why this one</b>I worked in internal audit and PMO at Tech Mahindra. This is the kit I'd want on day one.</li></ul>
+</div></section>
+<section class="short"><div class="wrap"><div><h2>The problem</h2><p>Status gets written from emails, so problems are heard late and evidence is chased after go-live.</p></div><div><h2>What I decided</h2><p>Take every colour from a date, an amount or a count, and make the overall status the worst of the five areas.</p></div><div><h2>What it shows</h2><p>At week 8 it shows a one-week slip and two missing audit documents, while there's still time to fix them.</p></div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>Week 8 status, and what would change it</h2>
+<p style="margin-top:14px">Change something on the left and watch the colours on the right follow the rules.</p>
+<div class="panel grid2">
+<div>
+<h3 style="margin-bottom:16px">What if</h3>
+<label for="slip" style="font-weight:600">Go-live is <span id="slipLab"></span></label><input type="range" id="slip" min="0" max="28" value="7">
+<label for="spend" style="font-weight:600;display:block;margin-top:14px">Spent to date: <span id="spendLab"></span></label><input type="range" id="spend" min="31000" max="38000" step="100" value="34800"><p class="small">The plan to date is £33,000</p>
+<div class="ctl" style="display:grid;gap:4px;margin:12px 0 0"><label class="chk"><input type="checkbox" id="late">The single sign-on fix is overdue</label><label class="chk"><input type="checkbox" id="backout">The backout plan is filed</label><label class="chk"><input type="checkbox" id="minutes">The missing steering group minutes are filed</label></div>
+<button id="reset" type="button" style="margin-top:12px">Back to week 8</button>
+</div>
+<div aria-live="polite"><h3 style="margin-bottom:8px">Status report</h3><table><tbody id="report"></tbody></table></div>
+</div>
+<div class="panel"><h3>Milestones</h3><p class="small">Open circle is the planned date, filled circle is the actual or forecast date. The line is the report date, 24 April.</p><div class="gantt" id="gantt"></div></div>
+</div></section>
+
+<section class="band pink"><div class="wrap two">
+<div><h2>The rules</h2><table style="margin-top:18px"><tbody>
+<tr><td><strong>Schedule</strong></td><td>Amber if a milestone is up to 14 days late. Red if it's later than that, or its forecast date has passed.</td></tr>
+<tr><td><strong>Budget</strong></td><td>Amber if spend is up to 10% over plan. Red above that.</td></tr>
+<tr><td><strong>Risks and issues</strong></td><td>Amber if an open risk scores 6 or more out of 9, or a high-impact issue is open. Red if that issue is overdue.</td></tr>
+<tr><td><strong>Audit evidence</strong></td><td>Items filed divided by items due. Green from 90%, Amber from 75%.</td></tr>
+<tr><td><strong>Scope, resources</strong></td><td>Set by hand each week.</td></tr>
+<tr><td><strong>Overall</strong></td><td>The worst of schedule, budget, scope, resources, and risks and issues.</td></tr></tbody></table></div>
+<div><h2>Decisions for the steering group</h2><ul style="margin-top:18px"><li>Agree to move go-live from 15 May to 22 May. UAT sign-off slipped by a week because single sign-on fails for staff with old network accounts.</li><li>Ask the HR director to chase the final staff list. It was due on 17 April, and 40 leavers are still to be confirmed.</li></ul><h3 style="margin-top:26px">Audit gaps to close now</h3><ul style="margin-top:10px"><li>Backout plan, due 24 April, not approved yet</li><li>Minutes of the 10 April steering group, not filed</li></ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>RAID log</h2><p style="margin-top:14px">What's still open at week 8. Risks are scored impact times likelihood, where High is 3 and Low is 1.</p>
+<div class="scroll" tabindex="0" style="margin-top:16px"><table style="min-width:760px"><thead><tr><th>Type</th><th>What</th><th>Score or impact</th><th>Owner</th><th>What happens next</th></tr></thead><tbody>
+<tr><td>Risk</td><td>Key users may not be free for UAT because of month-end work</td><td>9</td><td>Business lead</td><td>Book UAT slots now and agree cover</td></tr>
+<tr><td>Risk</td><td>Old requests may not fit the new ticket categories</td><td>6</td><td>IT lead</td><td>Map old categories to new ones, test the move on 200 requests</td></tr>
+<tr><td>Risk</td><td>Staff keep emailing the old mailbox after go-live</td><td>6</td><td>Service desk manager</td><td>Auto-reply with the portal link for 4 weeks</td></tr>
+<tr><td>Issue</td><td>Single sign-on fails for staff with old network accounts</td><td>High</td><td>IT security</td><td>Vendor fix due 29 April, retest on 30 April</td></tr>
+<tr><td>Dependency</td><td>IT security must approve single sign-on before go-live</td><td>High</td><td>IT security</td><td>Approval meeting on 6 May</td></tr>
+<tr><td>Dependency</td><td>HR sends the full staff list</td><td>Medium</td><td>HR business partner</td><td><span class="tag Red">Overdue</span> since 17 April</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>How the process changes</h2>
+<p style="margin-top:14px">Before, status came by email and evidence was chased after go-live. After, updates are due on Thursday at 12:00, the report goes out on Friday, and evidence is filed as each stage finishes.</p>
+<div class="map scroll" tabindex="0"><img src="../img/process-audit-kit.png" width="1428" height="1324" alt="Swimlane map. Before: updates by email, status written from emails, problems heard late, evidence chased after go-live. After: a shared log updated by Thursday, rules applied, one-page report on Friday, decisions recorded and evidence filed as each stage ends."></div>
+</div></section>
+
+<section class="band pink"><div class="wrap two">
+<div><h2>Requirements</h2><p style="margin-top:14px">The three that matter most, out of seven.</p><div style="margin-top:18px">
+<details class="story" open><summary>One-page weekly status (Must)</summary><p>As the project sponsor, I want a one-page weekly report with an overall colour, so that I can see in two minutes whether the project needs my help.</p><ul><li>Sent every Friday by 4pm</li><li>Overall is the worst of the five areas</li><li>Lists the decisions needed</li></ul></details>
+<details class="story"><summary>Schedule colour from dates (Must)</summary><p>As the PMO analyst, I want the schedule colour worked out from milestone dates, so that it doesn't depend on who fills it in.</p><ul><li>14 days late is still Amber, 15 days is Red</li><li>Red if the forecast date has passed with no actual date</li></ul></details>
+<details class="story"><summary>Audit evidence in one place (Must)</summary><p>As an internal auditor, I want evidence listed by stage with a readiness score, so that I can check the project before go-live, not after.</p><ul><li>Each item shows what's needed, where it's filed, who owns it and its status</li><li>Items not due yet don't count against the score</li></ul></details></div></div>
+<div><h2>Tests</h2><p style="margin-top:14px">These 10 cases run in your browser each time the page loads, on both sides of every limit.</p><p><strong id="testSum"></strong></p><div class="scroll" tabindex="0"><table><thead><tr><th>Check</th><th>Expected</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table></div></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>Take the workbook</h2><p style="margin-top:14px">The same project in Excel: status report, milestones, RAID log, change log and a 20-item audit checklist. Change the dates and the colours follow.</p><div class="btns" style="margin-top:14px"><a class="btn" href="../files/audit-readiness-kit.xlsx" download>Download the Excel kit</a></div>
+<h3 style="margin-top:30px">Limits</h3><ul style="margin-top:10px"><li>Scope and resources are still set by hand.</li><li>A shared Excel file works for a small project. A larger one needs a tool that several people can update at once.</li></ul></div>
+<nav class="next" aria-label="Other case studies"><h2 style="margin-bottom:18px">More case studies</h2><a href="../store-waste/">One store wastes twice as much food as the rest<span>Business analyst</span></a><a href="../customer-churn/">Which customers should a retention team call first?<span>Product analyst</span></a></nav>
+</div></section>
+</main>
+<footer class="band plum" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I'm looking for business analyst roles first, and I'm open to product analyst and program manager roles. Email is quickest.</p>
+<p class="mail"><a href="mailto:manali.aranke56@gmail.com">manali.aranke56@gmail.com</a></p>
+<ul><li><a href="https://www.linkedin.com/in/manaliaranke">LinkedIn</a></li><li><a href="../files/Manali_Aranke_CV.pdf">CV (PDF)</a></li></ul></div></footer>
+<script defer src="../js/base.js?v=ff6fd32c"></script>
+<script defer src="../js/tests.js?v=ff6fd32c"></script>
+<script defer src="../js/kit-page.js?v=ff6fd32c"></script>
+</body></html>

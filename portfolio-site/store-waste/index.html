@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store waste case study | Manali Aranke</title><meta name="description" content="Business analyst case study: process map, 7 user stories, a working dashboard and 12 live test cases for a made-up chain of 8 grocery stores.">
+<link rel="canonical" href="https://manali-aranke.vercel.app/store-waste/"><meta property="og:type" content="website"><meta property="og:title" content="Store waste case study | Manali Aranke"><meta property="og:description" content="Business analyst case study: process map, 7 user stories, a working dashboard and 12 live test cases for a made-up chain of 8 grocery stores."><meta property="og:url" content="https://manali-aranke.vercel.app/store-waste/"><meta property="og:image" content="https://manali-aranke.vercel.app/img/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102f27">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=ff6fd32c"></head>
+<body data-root="../"><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="me" href="../">Manali Aranke</a><a class="hide" href="../#about">About</a><a class="hide" href="../#skills">Skills</a><a class="hide" href="../#experience">Experience</a><a class="hide" href="../#work">Projects</a><a href="#contact">Contact</a><a class="btn" href="../files/Manali_Aranke_CV.pdf">CV</a></div></header>
+<main id="main"><noscript><p>The charts on this page need JavaScript. The text works without it.</p></noscript>
+<section class="band plum chero"><div class="wrap"><div class="ctop"><div>
+<span class="role" style="background:#fff;color:var(--brand)">Business analyst</span>
+<h1 style="max-width:18ch">One store wastes twice as much food as the rest</h1>
+<p class="lead">Lakeside throws away 10.4% of what it sells. The chain average is 5.9%. Head office had the numbers all along, but they arrived two days too late to change an order.</p>
+</div>
+<div class="fig"><h4>Waste as a share of sales, 26 weeks</h4><strong>10.4%</strong><div class="ba"><span>Lakeside</span><i><b class="now" style="width:100%"></b></i><em>10.4%</em><span>All stores</span><i><b style="width:56.7%"></b></i><em>5.9%</em></div></div></div>
+<ul class="facts"><li><b>Data</b>Synthetic: 8 stores, 30 products, 26 weeks</li><li><b>What's here</b>Process map, KPI definitions, 7 user stories, dashboard, 12 test cases</li><li><b>Why this one</b>At Co-op I built dashboards on sales, budget and waste. This is a small version I can show in full.</li></ul>
+</div></section>
+<section class="short"><div class="wrap"><div><h2>The problem</h2><p>Waste figures reach head office on Wednesday, after the next orders have gone in.</p></div><div><h2>What I decided</h2><p>Measure waste in money, not units, because one wasted salmon pack costs more than one wasted banana pack. Open on the latest week, ready for Monday.</p></div><div><h2>What it shows</h2><p>Lakeside stands out in the first row. One medium-sized store makes up 22.5% of all waste. 12 test cases check the numbers.</p></div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>The dashboard</h2>
+<p style="margin-top:14px">It opens on the latest week, because that's what a store manager needs on a Monday. Pick a store to see its own waste lines.</p>
+<div class="panel">
+<div class="ctl"><label>Store<select id="fStore"></select></label><label>Area<select id="fArea"></select></label><label>Week starting<select id="fWeek"></select></label><button id="fClear" type="button">All stores, all weeks</button><span class="small" id="upTo" style="margin-left:auto"></span></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<div><h3>Stores by waste %</h3><p class="small">Green under 5%, amber 5% to 7%, red over 7%</p><div class="bars" id="league"></div></div>
+<div><h3>Top 10 waste lines</h3><p class="small" id="topNote"></p><div class="scroll" tabindex="0"><table><thead><tr><th>Product</th><th class="num">Units wasted</th><th class="num">Waste value</th><th class="num">Waste %</th></tr></thead><tbody id="top"></tbody></table></div></div>
+<div><h3>Sales against the week before</h3><p class="small" id="chgNote"></p><div class="scroll" tabindex="0"><table><thead><tr><th>Category</th><th class="num">Sales</th><th class="num">Change</th></tr></thead><tbody id="chg"></tbody></table></div></div>
+<div><h3>Waste % by week</h3><p class="small"><label for="tCat">Category </label><select id="tCat" style="min-height:38px"></select></p><svg class="trend" id="trend" role="img" aria-label="Waste percent by week for the chosen category"></svg><p class="small" id="tNote" aria-live="polite"></p></div>
+</div></div></div></section>
+
+<section class="band pink"><div class="wrap">
+<h2>What I'd tell the business</h2>
+<div class="two" style="margin-top:20px"><div>
+<h3>What the data shows</h3><ul style="margin-top:12px"><li>Waste cost £51,433 over 26 weeks, against £873,059 of sales.</li><li>Lakeside is a medium-sized store but makes up 22.5% of all waste.</li><li>Bakery (9.7%) and ready meals (8.6%) have the highest waste rates. Tins, pasta and rice waste almost nothing.</li><li>In two hot weeks in July, waste on strawberries and salad bags jumped.</li></ul></div><div>
+<h3>What I'd do about it</h3><ul style="margin-top:12px"><li>At Lakeside, compare orders with sales for the top 10 waste lines and cut the worst ones first.</li><li>Check the weather forecast before ordering soft fruit and salads in summer.</li><li>Try earlier price reductions on ready meals in two stores, and compare them with two stores that don't.</li></ul></div></div>
+<p class="small" style="margin-top:10px">The data is synthetic, so these patterns were put in on purpose. The point is that the dashboard and the weekly routine catch them.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>How the process changes</h2>
+<p style="margin-top:14px">Before, waste went from paper to spreadsheet to email. After, it's scanned at the till and the dashboard is ready by 8am on Monday.</p>
+<div class="map scroll" tabindex="0"><img src="../img/process-store-waste.png" width="1223" height="1189" alt="Swimlane map. Before: store team writes waste on paper, store manager types it up, head office joins 8 spreadsheets and emails a report on Wednesday. After: waste is scanned at the till, loads overnight, and store and area managers act on Monday."></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div><h2>Requirements</h2><p style="margin-top:14px">Seven user stories, ranked Must, Should or Could. Open one to see how I'd accept it.</p>
+<div style="margin-top:18px">
+<details class="story" open><summary>Stores ranked by waste (Must)</summary><p>As an area manager, I want all stores ranked by waste %, with a colour for each, so that I know which stores to call first.</p><ul><li>All 8 stores, highest waste % first</li><li>Green under 5%, amber from 5% to 7%, red over 7%</li><li>Can be filtered by area</li></ul></details>
+<details class="story"><summary>Top waste lines in my store (Must)</summary><p>As a store manager, I want my top 10 products by waste value for last week, so that I can cut orders on those lines.</p><ul><li>Exactly 10 rows, highest waste value first</li><li>Shows units wasted, waste value and waste %</li><li>Opens on the latest week without me having to pick it</li></ul></details>
+<details class="story"><summary>Sales against last week (Must)</summary><p>As a store manager, I want sales by category against the week before, so that I can spot a problem early.</p><ul><li>Change is this week less last week, divided by last week</li><li>Shown in red when sales are down by more than 5%</li></ul></details>
+<details class="story"><summary>Filters (Must)</summary><p>As any user, I want to filter by store, area and week, so that I only see what I'm responsible for.</p><ul><li>Filters apply to every number they should</li><li>With no filters, totals match the source data</li></ul></details>
+<details class="story"><summary>Waste trend by category (Should)</summary><p>As a category manager, I want waste % by category over 26 weeks, so that I can spot seasonal problems.</p><ul><li>One point per week</li><li>Pointing at a week shows its waste % and waste value</li></ul></details>
+<details class="story"><summary>Clear definitions (Should)</summary><p>As any user, I want to see how each number is worked out, so that everyone reads the dashboard the same way.</p><ul><li>Waste % is waste value divided by sales value, for the same stores and weeks</li><li>It uses money, not units, because one wasted salmon pack costs more than one wasted banana pack</li></ul></details>
+<details class="story"><summary>How fresh the data is (Could)</summary><p>As head office, I want to see how recent the data is, so that nobody acts on old numbers.</p><ul><li>Shows "Data up to" with the last day of the latest week</li></ul></details>
+</div></div>
+<div><h2>Tests</h2><p style="margin-top:14px">These 12 cases run in your browser each time the page loads. Expected values were worked out separately from the source file.</p><p><strong id="testSum"></strong></p><div class="scroll" tabindex="0"><table><thead><tr><th>Check</th><th>Expected</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table></div></div>
+</div></section>
+
+<section class="band pink"><div class="wrap two">
+<div><h2>Limits</h2><ul style="margin-top:18px"><li>The waste targets are my own for this case study. A real chain would set them with its store managers.</li><li>Waste is valued at selling price, because that's in the data. Cost price would give a lower number.</li><li>Weekly data hides what happens on each day of the week.</li></ul>
+<h3 style="margin-top:26px">Files</h3><p style="margin-top:8px"><a href="../files/store-sales-waste.csv" download>Sales and waste data (CSV)</a><br><a href="../files/store-stores.csv" download>Stores (CSV)</a><br><a href="../files/store-products.csv" download>Products (CSV)</a></p></div>
+<nav class="next" aria-label="Other case studies"><h2 style="margin-bottom:18px">More case studies</h2><a href="../customer-churn/">Which customers should a retention team call first?<span>Product analyst</span></a><a href="../audit-kit/">A project status that nobody can argue with<span>Program manager</span></a></nav>
+</div></section>
+</main>
+<footer class="band plum" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I'm looking for business analyst roles first, and I'm open to product analyst and program manager roles. Email is quickest.</p>
+<p class="mail"><a href="mailto:manali.aranke56@gmail.com">manali.aranke56@gmail.com</a></p>
+<ul><li><a href="https://www.linkedin.com/in/manaliaranke">LinkedIn</a></li><li><a href="../files/Manali_Aranke_CV.pdf">CV (PDF)</a></li></ul></div></footer>
+<script defer src="../js/base.js?v=ff6fd32c"></script>
+<script defer src="../js/store.js?v=ff6fd32c"></script>
+<script defer src="../js/tests.js?v=ff6fd32c"></script>
+<script defer src="../js/store-page.js?v=ff6fd32c"></script>
+</body></html>

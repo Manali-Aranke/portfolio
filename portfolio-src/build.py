@@ -6,6 +6,7 @@ KIT=SRC.parent/'portfolio-files'
 for d in ('js',): shutil.copytree(SRC/'static'/d,OUT/d,dirs_exist_ok=True)
 for f in (SRC/'static').glob('*.*'): shutil.copy(f,OUT/f.name)
 (OUT/'img').mkdir(exist_ok=True); (OUT/'files').mkdir(exist_ok=True)
+for f in (SRC/'static'/'img').glob('*.*'): shutil.copy(f,OUT/'img'/f.name)
 for a,b in (('store-sales-waste-dashboard','store-waste'),('telecom-churn-case-study','customer-churn'),('project-audit-readiness-kit','audit-kit')):
     shutil.copy(KIT/a/'process.png',OUT/'img'/f'process-{b}.png')
 for a,b in (('sales_waste','sales-waste'),('stores','stores'),('products','products')): shutil.copy(KIT/'store-sales-waste-dashboard/data'/f'{a}.csv',OUT/'files'/f'store-{b}.csv')

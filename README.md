@@ -1,6 +1,6 @@
 # Manali Aranke
 
-AI Business Analyst and Process Consultant. 7+ years of business analysis, process redesign and executive reporting in telecom and retail across India and the UK.
+AI Business Analyst and Process Consultant. 6+ years of business analysis, process redesign and executive reporting in telecom and retail across India and the UK.
 
 This repository holds my portfolio site and the working files behind its three case studies.
 
@@ -18,6 +18,17 @@ Each case study has a before and after process map, user stories with acceptance
 
 All three are self-initiated. No employer or client data is used.
 
+## Data projects in their own repositories
+
+| Project | What it found | Tools |
+|---|---|---|
+| [HR attrition dashboard](https://github.com/Manali-Aranke/hr-attrition-dashboard) | In 4 of 5 views, the group with the most leavers did not have the highest rate. | Power BI, DAX, Excel |
+| [Food waste in India](https://github.com/Manali-Aranke/food-waste-india) | 2nd in the world by total tonnes, 181st of 189 countries per person. | Excel, Python |
+| [Re-check of a 2023 retention report](https://github.com/Manali-Aranke/retention-case-study) | 5 of its 6 facts did not hold up, and its sentiment result rested on 16 reviews. | Python, claim log |
+| [House price model](https://github.com/Manali-Aranke/house-price-prediction) | Reported as 99% accurate. It scores 88% on houses it had not seen. | Python, Jupyter, scikit-learn, XGBoost |
+| [IPL team rating](https://github.com/Manali-Aranke/ipl-team-rating) | The higher rated team won 641 of 1,227 matches, 52.2%. | Python, pandas |
+| [T20 World Cup 2022 shortlists](https://github.com/Manali-Aranke/t20-world-cup-2022-shortlist) | The hitter rule left out the top scorer of the tournament. | Python, Tableau |
+
 ## What is in this repository
 
 | Folder | What it holds |
@@ -31,6 +42,7 @@ All three are self-initiated. No employer or client data is used.
 - **Store sales and waste:** synthetic. The script that makes it is in [portfolio-files/store-sales-waste-dashboard/data](portfolio-files/store-sales-waste-dashboard/data).
 - **Telecom churn:** IBM Telco Customer Churn sample, Apache 2.0 licence. The site uses grouped counts only.
 - **Audit-readiness kit:** a made-up company and project.
+- **Data projects:** each repository has its own data note.
 
 ## How the site is built
 

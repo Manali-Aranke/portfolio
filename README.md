@@ -31,6 +31,12 @@ All five are self-initiated. No employer or client data is used.
 | [IPL team rating](https://github.com/Manali-Aranke/ipl-team-rating) | The higher rated team won 641 of 1,227 matches, 52.2%. | Python, pandas |
 | [T20 World Cup 2022 shortlists](https://github.com/Manali-Aranke/t20-world-cup-2022-shortlist) | The hitter rule left out the top scorer of the tournament. | Python, Tableau |
 
+## AI agent skills
+
+| Project | What it does | Test result |
+|---|---|---|
+| [Six skills for business analysis](https://github.com/Manali-Aranke/business-analyst-agent-skills) | Drafts user stories, requirement checks, process reviews, project status, metric checks and agent briefs. A script checks each draft and a person approves it. | 114 of 118 marking points with the skills, 103 without |
+
 ## What is in this repository
 
 | Folder | What it holds |
@@ -47,6 +53,7 @@ All five are self-initiated. No employer or client data is used.
 - **Bulk data changes:** a made-up provider, with made-up people, sites and orders.
 - **Fibre broadband orders:** a made-up provider, with made-up orders and time limits. The daily credit for a late start is Ofcom's published rate.
 - **Data projects:** each repository has its own data note.
+- **AI agent skills:** made-up companies, people and figures.
 
 ## How the site is built
 

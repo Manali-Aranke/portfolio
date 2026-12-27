@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fibre broadband order case study | Manali Aranke</title><meta name="description" content="Business analyst case study in telecom: fibre broadband from order to working line, with BPMN maps, a BRD and FRD, user stories, a traceability matrix, UAT cases and a stuck-orders queue.">
+<link rel="canonical" href="https://manaliaranke.vercel.app/fibre-order/"><meta property="og:type" content="website"><meta property="og:title" content="Fibre broadband order case study | Manali Aranke"><meta property="og:description" content="Business analyst case study in telecom: fibre broadband from order to working line, with BPMN maps, a BRD and FRD, user stories, a traceability matrix, UAT cases and a stuck-orders queue."><meta property="og:url" content="https://manaliaranke.vercel.app/fibre-order/"><meta property="og:image" content="https://manaliaranke.vercel.app/img/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102f27">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=8daa9a4c"></head>
+<body data-root="../"><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="me" href="../">Manali Aranke</a><a class="hide" href="../#about">About</a><a class="hide" href="../#services">Services</a><a class="hide" href="../#experience">Experience</a><a class="hide" href="../#work">Projects</a><a class="hide wide" href="../#education">Education</a><a class="hide wide" href="../#testimonials">Testimonials</a><a href="#contact">Contact</a><a class="btn" href="../files/Manali_Aranke_CV.pdf">CV</a></div></header>
+<main id="main"><noscript><p>The charts on this page need JavaScript. The text works without it.</p></noscript>
+<section class="band plum chero"><div class="wrap"><div class="ctop"><div>
+<span class="role" style="background:#fff;color:var(--brand)">Business analyst</span>
+<h1 style="max-width:22ch">Find the stuck broadband order before the customer calls</h1>
+<p class="lead">On 10 December, 10 of 24 open orders are past their time limit. Four of them are at the same step, where the line is ordered but there's no visit date. Each late order shows a reason and the team that has to fix it.</p>
+</div>
+<div class="fig"><h4>Orders past their limit</h4><strong>10 of 24</strong><table><tr><td>Most at</td><td>Line ordered (4)</td></tr><tr><td>Missed start dates</td><td>4</td></tr><tr><td>Credits due so far</td><td>£64.60</td></tr></table></div></div>
+<ul class="facts"><li><b>Project</b>A made-up broadband provider that sells fibre over another company's network</li><li><b>What's here</b>Process maps, BRD and FRD, 14 requirements, 8 user stories, 20 test cases</li><li><b>Why this one</b>I redesigned order-to-service processes on BT accounts at Tech Mahindra. Nothing here comes from BT.</li></ul>
+</div></section>
+<section class="short"><div class="wrap"><div><h2>The problem</h2><p>An order passes through five teams, and each keeps its own record. When it stops, nobody notices until the customer phones.</p></div><div><h2>What I decided</h2><p>Give every stage a time limit and an owner. An order past its limit goes to one queue, with a reason.</p></div><div><h2>What it shows</h2><p>Four of the ten late orders are stuck where the line is ordered, so I'd look first at how fast the network company replies.</p></div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>The stuck-orders queue</h2>
+<p style="margin-top:14px">Missed start dates come first, then the orders with the most days late. Move the date forward to see what happens if nobody acts.</p>
+<div class="panel">
+<div class="ctl" style="display:flex;flex-wrap:wrap;gap:14px 34px;align-items:end;margin:0 0 8px">
+<div style="flex:1 1 260px"><label for="ahead" style="display:block;font-weight:600;font-size:18px">Queue on <span id="dateLab"></span></label><input type="range" id="ahead" min="0" max="7" value="0" step="1"></div>
+<div><label for="team" style="font-weight:600;display:block;margin-bottom:4px">Team</label><select id="team"></select></div>
+<button id="back" type="button">Back to 10 December</button></div>
+<div class="kpis" id="kpis" style="margin-top:16px" aria-live="polite"></div>
+<div class="scroll" tabindex="0"><table style="min-width:760px"><thead><tr><th>Order</th><th>Stuck at</th><th>Late by</th><th>Promised start</th><th>Reason</th><th>Team to fix it</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h3 style="margin-top:30px">Late orders at each stage</h3><div class="bars" id="where" style="margin-top:12px"></div>
+</div></div></section>
+
+<section class="band pink"><div class="wrap">
+<h2>How the process changes</h2>
+<p style="margin-top:14px">Now, the order is typed twice, the line is ordered by email, and the bill starts on the promised date even if the line isn't working.</p>
+<div class="map scroll" tabindex="0"><img src="../img/fibre-process-before.png" width="2623" height="1451" loading="lazy" alt="Process map with lanes for the customer, sales, order desk, network company, provisioning and billing. The order is entered in CRM, retyped in order management, emailed to the network company, activated from a spreadsheet, and billed from the promised date. Red notes mark typing mistakes, no reply date, failed tests nobody sees, wrong line records and charges for days with no service."></div>
+<p style="margin-top:34px">In the new process the order keeps one number, every stage has a limit, and the bill waits until the line works. The clocks show where a late order goes to the queue.</p>
+<div class="map scroll" tabindex="0"><img src="../img/fibre-process-after.png" width="3263" height="1454" loading="lazy" alt="New process map with the same lanes. Sales checks the address first. The order gets one number, the line is ordered, the visit date is texted to the customer, the line is fitted, activated and tested, saved in inventory, and billed from the live date. Late orders and failed tests go to the stuck-orders queue at the order desk."></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Seven stages, each with a limit</h2>
+<p style="margin-top:14px">Limits are in working days. BSS systems handle what the customer buys and pays for. OSS systems make the line work. The last two columns match each stage to TM Forum's process map (eTOM) and its Open APIs.</p>
+<div class="scroll" tabindex="0" style="margin-top:16px"><table style="min-width:980px"><thead><tr><th>Stage</th><th>System</th><th>Owner</th><th>Limit</th><th>Order status</th><th>eTOM process</th><th>Open API</th></tr></thead><tbody id="stages"></tbody></table></div>
+<h3 style="margin-top:38px">Not every order needs every stage</h3>
+<div class="scroll" tabindex="0" style="margin-top:12px"><table style="min-width:820px"><thead><tr><th>Order type</th><th>Line order</th><th>Visit</th><th>Bill</th><th>Watch out for</th></tr></thead><tbody id="types"></tbody></table></div>
+</div></section>
+
+<section class="band pink"><div class="wrap two">
+<div><h2>Requirements</h2><p style="margin-top:14px">Three of the eight user stories.</p><div style="margin-top:18px">
+<details class="story" open><summary>See stuck orders the same day (Must)</summary><p>As an order desk manager, I want one list of orders past their limit, with the reason and the owner, so that I can deal with them before the customer calls.</p><ul><li>An order exactly on its limit is not in the list</li><li>An order one working day past its limit is in the list</li><li>A late order with no reason shows "Needs a reason"</li></ul></details>
+<details class="story"><summary>Check before you promise (Must)</summary><p>As a sales agent, I want the address and product checked while the customer is on the phone, so that I don't promise something we can't deliver.</p><ul><li>An address the network company can't match can't go past this step</li><li>Only products available at that address are shown</li></ul></details>
+<details class="story"><summary>Pay from the day it works (Must)</summary><p>As a billing analyst, I want the bill to start from the live date, so that customers don't pay for a line that isn't on.</p><ul><li>The bill start date equals the live date</li><li>A start two days late adds a credit of £12.92</li><li>No credit is added when the customer missed the visit</li></ul></details></div>
+<h3 style="margin-top:26px">Where the credit comes from</h3><p style="margin-top:10px">Ofcom's automatic compensation scheme pays £6.46 for each day a new service starts late. <a href="https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know">Read Ofcom's page</a>, updated 2 December 2026.</p></div>
+<div><h2>Tests</h2><p style="margin-top:14px">There are 20 test cases. These 11 run in your browser each time the page loads. The other 9 need real CRM, provisioning and billing systems, so they're written but not run.</p><p><strong id="testSum"></strong></p><div class="scroll" tabindex="0"><table><thead><tr><th>Check</th><th>Expected</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table></div></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>Take the documents</h2><p style="margin-top:14px">The Word document is the BRD and FRD with two use cases. The workbook has the requirements, the traceability matrix, the test cases and the orders above with live formulas.</p><div class="btns" style="margin-top:14px"><a class="btn" href="../files/fibre-order-brd-frd.docx" download>Download the BRD and FRD</a><a class="btn" href="../files/fibre-order-requirements-pack.xlsx" download>Download the workbook</a></div>
+<h3 style="margin-top:30px">Limits</h3><ul style="margin-top:10px"><li>The time limits are my judgement. Real ones should come from past orders and be agreed with each team.</li><li>Process names are from eTOM release 17. Newer releases rename some of them.</li><li>Switching from another provider isn't covered. It has its own process, One Touch Switch.</li></ul></div>
+<nav class="next" aria-label="Other case studies"><h2 style="margin-bottom:18px">More case studies</h2><a href="../customer-churn/">Which customers should a retention team call first?<span>Product analyst</span></a><a href="../store-waste/">One store wastes twice as much food as the rest<span>Business analyst</span></a><a href="../audit-kit/">A project status that nobody can argue with<span>Program manager</span></a></nav>
+</div></section>
+</main>
+<footer class="band plum sec" id="contact"><div class="wrap"><h2>Get in touch</h2>
+<div class="reach"><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><div><span>Email</span><a href="mailto:manali.aranke56@gmail.com">manali.aranke56@gmail.com</a></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/manaliaranke">linkedin.com/in/manaliaranke</a></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><span>Location</span>Nagpur, India. Open to relocating</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><div><span>Open to</span>Business Analyst, Product Analyst and Program Manager roles</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><span>Notice period</span>15 days or less</div></li>
+</ul>
+<div class="btns"><a class="btn on" href="mailto:manali.aranke56@gmail.com">Email me</a><a class="btn" href="../files/Manali_Aranke_CV.pdf">Download CV (PDF)</a></div></div>
+<p class="copy">&copy; 2026 Manali Aranke</p></div></footer>
+<script defer src="../js/base.js?v=8daa9a4c"></script>
+<script defer src="../js/tests.js?v=8daa9a4c"></script>
+<script defer src="../js/order-data.js?v=8daa9a4c"></script>
+<script defer src="../js/order-page.js?v=8daa9a4c"></script>
+</body></html>

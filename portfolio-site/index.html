@@ -131,22 +131,22 @@
 <div><b>MT202</b><span>Bank to bank transfer</span></div><i>&rarr;</i><div class="on"><b>pacs.009</b><span>ISO 20022</span></div>
 </div></div>
 <div class="in"><p class="tags"><span class="role">Payments</span><span class="role alt">Business analyst</span></p>
-<h3>ISO 20022 migration: SWIFT MT to MX for SEPA instant payments</h3>
-<p class="txt"><b>Problem:</b> The payment flows ran on SWIFT MT messages. SEPA instant payments need ISO 20022 messages and an answer in seconds. <b>Decision:</b> Map each MT message to its MX equivalent field by field, MT103 to pacs.008 and MT202 to pacs.009, with validation rules and exception handling. <b>Role:</b> Documented the as-is and to-be flows and wrote the BRD, the FRD and the business rules. The instant payment requirements cover real-time SLAs, balance checks, and AML and sanctions screening. <b>Outcome:</b> The result is one requirements pack that runs from the process flows to the UAT requirements.</p>
+<h3>ISO 20022 migration and SEPA instant payments</h3>
+<p class="txt"><b>Problem:</b> The project is set at a bank that still sends its payment messages in the SWIFT MT format. It also wants to offer SEPA instant payments, which must finish within 10 seconds. <b>Decision:</b> Pair the main MT messages with their ISO 20022 versions, such as MT103 with pacs.008 and MT202 with pacs.009. Set rules for fields with no match, messages that fail validation and duplicates. <b>Role:</b> Documented the as-is and to-be flows and wrote the BRD, the FRD and the business rules. The instant payment requirements cover balance checks, AML and sanctions screening, and what happens when time runs out. <b>Outcome:</b> The requirements run from the business case to 85 user stories with acceptance criteria.</p>
 <ul class="chips"><li>ISO 20022</li><li>SEPA Instant (SCT Inst)</li><li>BRD / FRD</li><li>AML and sanctions screening</li><li class="num">SWIFT MT to MX</li></ul>
 <p class="small">Live project, Think2Change Business Analyst Program, 2026.</p></div></article>
 
 <article class="card"><div class="pic"><h4>One dispute, start to finish</h4>
 <ol class="flow">
 <li><b>Dispute intake</b><span>The cardholder's claim comes in</span></li>
-<li><b>Classification</b><span>Matched to a scheme reason code</span></li>
-<li><b>Chargeback</b><span>Raised with the card scheme</span></li>
+<li><b>Classification</b><span>Sorted by type, debit or credit</span></li>
+<li><b>Chargeback</b><span>Filed with the scheme's reason code</span></li>
 <li><b>Representment</b><span>The merchant answers with evidence</span></li>
 </ol></div>
 <div class="in"><p class="tags"><span class="role">Cards</span><span class="role alt">Business analyst</span></p>
 <h3>Requirements for a card dispute and chargeback platform</h3>
-<p class="txt"><b>Problem:</b> A card dispute moves through intake, classification, chargeback and representment, and every Visa and Mastercard reason code brings its own rules and evidence. <b>Decision:</b> Write the regulatory rules and reason codes as configurable workflow rules, so a rule can change without rebuilding the workflow. <b>Role:</b> Defined the requirements for dispute intake, classification, chargebacks, representment and merchant evidence. <b>Outcome:</b> The requirements cover the whole dispute, from the cardholder's first claim to the merchant's evidence.</p>
-<ul class="chips"><li>Dispute management</li><li>Chargebacks</li><li>Workflow rules</li><li>Regulatory requirements</li><li class="num">Visa and Mastercard reason codes</li></ul>
+<p class="txt"><b>Problem:</b> The project is set at a card issuer that handles disputes by hand. Each dispute has legal deadlines, and each Visa or Mastercard reason code has its own time limit and evidence. <b>Decision:</b> Keep the deadlines and the reason code table as settings, so a rule can change without rebuilding the workflow. <b>Role:</b> Defined 12 functional requirements for intake, deadlines, chargebacks and merchant evidence, each with acceptance criteria. <b>Outcome:</b> The requirements follow a dispute from the cardholder's first claim to the decision on the merchant's evidence.</p>
+<ul class="chips"><li>Dispute management</li><li>Chargebacks</li><li>Workflow rules</li><li>Regulatory requirements</li><li class="num">Chargeback reason codes</li></ul>
 <p class="small">Live project, Think2Change Business Analyst Program, 2026.</p></div></article>
 
 <article class="card"><div class="pic shot"><h4>Per person, from the 2023 Excel workbook</h4><img src="img/food-waste-per-person-excel.png" width="1029" height="489" loading="lazy" alt="Excel column chart of food waste per person in kilograms for Bangladesh, Bhutan, China, Germany, India, Nepal, Pakistan, the United Kingdom and the United States, split into household, out of home and retail. India has the lowest household figure of the nine."></div>

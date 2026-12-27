@@ -16,6 +16,9 @@ for a in ('process-now','process-new'): shutil.copy(BULK/f'{a}.png',OUT/'img'/f'
 for a in ('discovery.docx','business-case.docx','requirements.docx','requirements-pack.xlsx','stories-and-tests.xlsx','release-and-training.docx'): shutil.copy(BULK/a,OUT/'files'/f'bulk-changes-{a}')
 shutil.copytree(BULK/'screens',PAGE/'screens',dirs_exist_ok=True)
 for a in ('portal.html','explainer.html'): shutil.copy(BULK/a,PAGE/a)
+FIB=KIT/'fibre-order-to-activation'
+for a in ('process-before','process-after','systems'): shutil.copy(FIB/f'{a}.png',OUT/'img'/f'fibre-{a}.png')
+for a in ('brd-frd.docx','requirements-pack.xlsx'): shutil.copy(FIB/a,OUT/'files'/f'fibre-order-{a}')
 v=hashlib.md5(b''.join(p.read_bytes() for p in sorted((SRC/'static').rglob('*')) if p.is_file())).hexdigest()[:8]
 for p in sorted((SRC/'pages').glob('*.html')):
     s=p.read_text(encoding='utf-8'); meta=dict(re.findall(r'<!-- (title|desc|js): (.*?) -->',s)); body=re.sub(r'<!-- (title|desc|js): .*? -->\n','',s)

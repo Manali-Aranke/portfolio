@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bulk change portal</title><meta name="description" content="A working portal for bulk changes to telecom records, with a view for each person involved."><style>
+:root{--ink:#102f27;--brand:#185844;--deep:#0f4534;--soft:#4a5f53;--line:#d9dccf;--wash:#f7f4ea;--gold:#7a5a24;--ok:#dff3e5;--okt:#17592b;--bad:#fde1e1;--badt:#981b21;--wait:#ffedcf;--waitt:#744200;--none:#e9ece4}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1{font-size:26px;line-height:1.25;margin:0 0 4px}h2{font-size:18px;margin:28px 0 10px}h1:focus{outline:none}p{margin:0 0 12px}.soft{color:var(--soft)}.small{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}button,select,input[type=text],textarea{min-height:40px;border:1px solid #8a988f;border-radius:6px;background:#fff;padding:7px 12px}button{cursor:pointer}
+button.main{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}button.main:hover{background:var(--deep)}button:hover:not(.main){background:var(--wash)}button:disabled{background:var(--none);border-color:var(--line);color:#5b6a61;cursor:not-allowed}
+button.link{border:0;background:none;padding:0;min-height:0;color:var(--brand);text-decoration:underline;font-weight:600;text-align:left}button.link:hover{background:none;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b08a4f;outline-offset:2px}.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+[hidden]{display:none!important}
+[data-role=owner]{--brand:#74460f;--deep:#5a3509}[data-role=admin]{--brand:#1f4470;--deep:#163254}[data-role=analyst]{--brand:#642c5b;--deep:#4a1f43}
+.practice{background:var(--wash);border-bottom:1px solid var(--line);font-size:14px}.practice .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:6px;padding-bottom:6px}.practice span:first-child{font-weight:600}.practice button{min-height:32px;padding:3px 10px}
+header{background:var(--brand);color:#fff}header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:12px;padding-bottom:12px}header b{display:block;font-size:22px;line-height:1.25}header div>span{font-size:15px}header .me{margin-left:auto;display:flex;gap:14px;align-items:center}header button{background:transparent;color:#fff;border-color:#fff}header button:hover:not(.main){background:var(--deep)}
+.lead{max-width:70ch}.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.door{border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:6px;padding:14px 16px 16px}.door h3{margin:0 0 4px;font-size:18px;color:var(--brand)}.door p{min-height:4.5em}.door button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:8px;border-color:var(--brand);color:var(--brand);font-weight:600;text-align:left}.door button span{font-weight:400}.door button:hover:not(.main){background:var(--brand);color:#fff}
+.chg{margin:0 0 12px;padding-left:20px}.work{display:flex;gap:20px;justify-content:space-between;align-items:center;border-left:6px solid var(--brand)}.work p:last-child{margin:0}.due{text-align:right;white-space:nowrap;font-size:14px}.due b{display:block;font-size:20px;line-height:1.25}
+nav{border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:22px;overflow-x:auto}nav button{border:0;border-radius:0;border-bottom:3px solid transparent;background:none;padding:12px 0 9px;white-space:nowrap}nav button[aria-current=page]{border-color:var(--brand);font-weight:600}
+main.wrap{padding-top:22px;padding-bottom:56px;min-height:60vh}#say{min-height:0}#say p{margin:0 0 18px;padding:10px 14px;border-radius:6px;background:var(--ok);color:var(--okt);white-space:pre-line}#say p.bad{background:var(--bad);color:var(--badt)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}thead th{border-top:0;background:var(--wash);font-weight:600;white-space:nowrap}td.n{white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:12px;font-size:14px;font-weight:600;background:var(--none);white-space:nowrap}.pill.ok{background:var(--ok);color:var(--okt)}.pill.bad{background:var(--bad);color:var(--badt)}.pill.wait{background:var(--wait);color:var(--waitt)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0 8px}.tile{border:1px solid var(--line);border-radius:6px;padding:12px 14px}.tile b{display:block;font-size:28px;line-height:1.2}.tile.bad b{color:var(--badt)}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:12px 0}.row label,.fld{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}.row select,.row input,.fld textarea{font-size:16px;font-weight:400}.grow{flex:1 1 260px}
+.box{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:12px 0}.box h2{margin-top:0}.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0 4px;padding:0;list-style:none}.facts b{font-weight:600}
+.sheet td{padding:6px 8px;vertical-align:middle}.sheet input[type=text],.sheet select{min-height:36px;padding:5px 8px;width:100%;min-width:118px}.sheet .wide input{min-width:200px}.sheet .na{color:#5b6a61;text-align:center}.sheet input.err,.sheet select.err{border-color:var(--badt);background:#fff7f7}.sheet tr.m td{border-top:0;padding:0 8px 8px 48px;color:var(--badt);font-size:14px}.sheet tr.m.wait td{color:var(--waitt)}.sheet tr.m.ok td{color:var(--okt)}.sheet .skip{margin:6px 0 0;color:var(--ink)}.sheet .skip label{flex:0 1 420px}.sheet .skip button{min-height:36px;padding:4px 12px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:4px 18px;max-height:230px;overflow:auto;margin:8px 0}.pick label{display:flex;gap:8px;align-items:baseline;padding:3px 0}.pick input{width:18px;height:18px;flex:none;transform:translateY(3px)}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:8px 12px;align-items:center;max-width:560px}.bar{height:16px;background:var(--none)}.bar i{display:block;height:100%;background:var(--brand)}ol.log{list-style:none;margin:0;padding:0}ol.log li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.was{color:var(--soft);text-decoration:line-through}details{margin:0 0 18px}summary{cursor:pointer;color:var(--brand);font-weight:600}details ul{margin:8px 0 0;padding-left:20px}footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:14px 0}
+@media(max-width:940px){.doors{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.doors{grid-template-columns:1fr}.wrap{padding-left:16px;padding-right:16px}header .me{margin-left:0}.door p{min-height:0}.work{align-items:flex-start}ol.log li{grid-template-columns:1fr;gap:0}h1{font-size:22px}}
+</style></head><body>
+<div class="practice"><div class="wrap"><span>Practice controls</span><span id="clock"></span><button data-act="next">Next working day</button><button data-act="reset">Start again</button></div></div>
+<header hidden><div class="wrap"><div><b id="page"></b><span>Bulk change portal</span></div><div class="me"><span id="me"></span><button data-act="out">Sign out</button></div></div></header>
+<nav aria-label="Pages" hidden><div class="wrap" id="tabs"></div></nav>
+<main class="wrap"><div id="say" role="status" aria-live="polite"></div><div id="view"></div></main>
+<footer><div class="wrap">Practice portal by Manali Aranke. The company, people and records are made up. The clock is the portal's own.</div></footer>
+<script>
+// Rules engine for the bulk change portal. No screen code here, so it can be tested on its own (node test.js).
+const TARGET = 4, REPLY_DAYS = 1, REOPEN_DAYS = 30, MAX_ROWS = 1000;
+const MODELS = ["Router R200", "Router R400", "Switch S24", "Firewall F10"], COUNTRIES = ["United Kingdom", "Ireland"];
+const REASONS = { Cease: ["Site closing", "Service replaced", "Customer request"], Reopen: ["Ceased by mistake", "Customer staying"] };
+const ACTIONS = ["Amend", "Add", "Cease", "Reopen"], TYPES = ["Site", "Device", "Circuit"], ORDER = { Site: 0, Device: 1, Circuit: 2 };
+const F = { site: "Site ID", device: "Device ID", contract: "Contract ID", name: "Site name", address: "Address and town", postcode: "Postcode", country: "Country", notes: "Access notes", model: "Model", serial: "Serial number", speed: "Speed (Mbps)", live: "Live date", cease: "Cease date", reason: "Reason" };
+const OWN = { Site: ["name", "address", "postcode", "country", "notes"], Device: ["model", "serial"], Circuit: ["speed", "live"] };
+const LINKS = { Site: [], Device: ["site"], Circuit: ["site", "device", "contract"] };
+const OPTIONAL = ["notes"];
+const fieldsFor = (type, action) => action === "Add" ? [...LINKS[type], ...OWN[type]] : action === "Amend" ? OWN[type] : action === "Cease" ? ["cease", "reason"] : ["reason"];
+const columnsFor = action => { const want = new Set(TYPES.flatMap(t => fieldsFor(t, action))); return Object.keys(F).filter(k => want.has(k)); };
+
+// ---------- dates: the portal runs on its own clock ----------
+const pad = n => String(n).padStart(2, "0"), day = iso => iso.slice(0, 10);
+const toDate = iso => { const [y, m, d] = day(iso).split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const fromDate = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+const isWork = d => d.getUTCDay() % 6 !== 0;
+const addDays = (iso, n) => { const d = toDate(iso); d.setUTCDate(d.getUTCDate() + n); return fromDate(d); };
+const nextWorkday = iso => { let d = addDays(iso, 1); while (!isWork(toDate(d))) d = addDays(d, 1); return d; };
+const workdays = (a, b) => { let n = 0, d = day(a); const end = day(b); while (d < end) { d = addDays(d, 1); if (isWork(toDate(d))) n++; } return n; };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const nice = iso => { const d = toDate(iso); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+const validDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && fromDate(toDate(s)) === s;
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+// ---------- starting data (all made up) ----------
+function freshDb() {
+  const rec = (type, id, account, v, more = {}) => ({ type, id, account, status: "Live", changed: {}, last: "", ...v, ...more });
+  const site = (id, ac, name, address, postcode, notes = "") => rec("Site", id, ac, { name, address, postcode, country: "United Kingdom", notes });
+  const dev = (id, ac, s, model, serial, m) => rec("Device", id, ac, { site: s, model, serial }, m);
+  const cir = (id, ac, s, d, speed, live, m) => rec("Circuit", id, ac, { site: s, device: d, contract: ac === "AC-01" ? "CN-501" : ac === "AC-02" ? "CN-502" : "CN-503", speed: String(speed), live, billed: "2026-11-30" }, m);
+  const list = [
+    site("ST-101", "AC-01", "Head office", "4 Quay Street, Bristol", "BS1 4CV"), site("ST-102", "AC-01", "North depot", "18 Mill Lane, Leeds", "LS9 8VK"),
+    site("ST-103", "AC-01", "City shop", "72 High Street, Exeter", "EX4 3MC", "Ring the side bell"), site("ST-104", "AC-01", "Old warehouse", "3 Dock Road, Hull", "HU1 2KV"),
+    dev("DV-201", "AC-01", "ST-101", "Router R400", "SN48201"), dev("DV-202", "AC-01", "ST-102", "Router R200", "SN48202"), dev("DV-203", "AC-01", "ST-103", "Router R200", "SN48203"), dev("DV-204", "AC-01", "ST-104", "Router R200", "SN48204"), dev("DV-205", "AC-01", "ST-101", "Switch S24", "SN48205"),
+    cir("CT-301", "AC-01", "ST-101", "DV-201", 500, "2024-03-11"), cir("CT-302", "AC-01", "ST-101", "DV-201", 100, "2024-03-11"), cir("CT-303", "AC-01", "ST-102", "DV-202", 100, "2024-06-03"),
+    cir("CT-304", "AC-01", "ST-103", "DV-203", 100, "2025-01-20", { slip: true }), cir("CT-305", "AC-01", "ST-104", "DV-204", 100, "2023-09-18"), cir("CT-306", "AC-01", "ST-104", "DV-204", 50, "2023-09-18"),
+    cir("CT-307", "AC-01", "ST-102", "DV-202", 50, "2022-05-09", { status: "Ceased", ceased: "2026-12-01" }), cir("CT-308", "AC-01", "ST-103", "DV-203", 50, "2021-02-15", { status: "Ceased", ceased: "2026-10-01" }),
+    site("ST-111", "AC-02", "Main clinic", "9 Park Road, Derby", "DE1 1CM"), site("ST-112", "AC-02", "West clinic", "31 Station Road, Truro", "TR1 3VO"),
+    dev("DV-211", "AC-02", "ST-111", "Router R400", "SN51011"), dev("DV-212", "AC-02", "ST-112", "Router R200", "SN51012"),
+    cir("CT-311", "AC-02", "ST-111", "DV-211", 200, "2024-10-07"), cir("CT-312", "AC-02", "ST-112", "DV-212", 100, "2024-10-07"),
+    site("ST-121", "AC-03", "Hill school", "2 Church Lane, York", "YO1 7KC"), dev("DV-221", "AC-03", "ST-121", "Router R200", "SN60021"), cir("CT-321", "AC-03", "ST-121", "DV-221", 100, "2025-08-25"),
+  ];
+  return {
+    now: "2026-12-10T09:00", nextReq: 1041, nextId: { Site: 131, Device: 231, Circuit: 331 }, requests: [], notices: [], backup: "Sam Doyle", away: false,
+    accounts: { "AC-01": { name: "Marlowfinch Stores", contract: "CN-501", owner: "Daniel Marsh", deputy: "Lena Ford" }, "AC-02": { name: "Ambrevale Clinics", contract: "CN-502", owner: "Lena Ford", deputy: "Daniel Marsh" }, "AC-03": { name: "Fennimarsh Schools", contract: "CN-503", owner: "", deputy: "" } },
+    people: { requester: ["Asha Rowe"], owner: ["Daniel Marsh", "Lena Ford"], admin: ["Omar Reid"], analyst: ["Kit Barlow", "Noor Ellis", "Sam Doyle"] },
+    orders: [{ no: "88213", record: "CT-306", closes: "2026-12-14" }, { no: "88240", record: "DV-212", closes: "2026-12-11" }],
+    records: Object.fromEntries(list.map(r => [r.id, r])),
+  };
+}
+
+// ---------- checks. Returns one result per row. phase: "upload" or "load" ----------
+function checkRows(db, account, action, rows, extractAt) {
+  const get = id => db.records[id], out = rows.map(() => ({ status: "Pass", msgs: [], holds: [] }));
+  const fail = (i, chk, text, skip) => { out[i].status = "Failed"; out[i].msgs.push(skip ? { chk, text, skip } : { chk, text }); };
+  const seen = {}, rowRef = v => { const m = /^ROW\s*(\d+)$/i.exec(v || ""); return m ? +m[1] - 1 : -1; };
+  const inSheet = id => rows.findIndex(r => !r.loaded && (r.id || "").trim() === id);
+  rows.forEach((r, i) => {
+    if (r.loaded) { out[i].status = "Loaded"; return; }
+    const v = k => String(r.v[k] ?? "").trim(), id = (r.id || "").trim(), rec = get(id);
+    if (action === "Add") { if (id) fail(i, "CHK-03", "Leave the record ID empty. A new record gets its ID when it loads."); }
+    else {
+      if (!id) { fail(i, "CHK-03", `The record ID is missing. ${action} needs the ID from your extract.`); return; }
+      if (!rec || rec.account !== account || rec.type !== r.type) { fail(i, "CHK-04", `${r.type} ${id} isn't on this account.`); return; }
+      if (seen[id] !== undefined) { const a = seen[id]; fail(i, "CHK-05", `${id} is also in row ${a + 1}. Keep one row.`); if (!out[a].msgs.some(m => m.chk === "CHK-05")) fail(a, "CHK-05", `${id} is also in row ${i + 1}. Keep one row.`); }
+      else seen[id] = i;
+      if (action === "Reopen" ? rec.status === "Live" : rec.status === "Ceased") { fail(i, "CHK-14", action === "Reopen" ? `${id} is already live.` : `${id} is already ceased. ${action === "Amend" ? "Reopen it first." : "Take this row out."}`); return; }
+    }
+    if (action === "Amend" && v("site")) fail(i, "CHK-12", "Moving a record to another site isn't available yet.");
+    const use = fieldsFor(r.type, action);
+    if (action === "Amend" && !use.some(k => v(k))) fail(i, "CHK-01", "No new value is filled in.");
+    use.forEach(k => {
+      const x = v(k), label = F[k];
+      if (!x) { if (action !== "Amend" && !OPTIONAL.includes(k)) fail(i, "CHK-01", `${label} is missing.`); return; }
+      if (action === "Amend" && x.toUpperCase() === "CLEAR") { if (!OPTIONAL.includes(k)) fail(i, "CHK-01", `${label} can't be emptied.`); return; }
+      const bad = (t, skip) => fail(i, "CHK-02", t, skip);
+      if (k === "postcode" && (v("country") || rec?.country || "") !== "Ireland" && !/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/i.test(x)) bad(`Postcode "${x}" doesn't look right. Check it, or ask to skip this check.`, true);
+      if (k === "speed" && !/^[1-9]\d{0,4}$/.test(x)) bad("Speed needs a whole number, such as 100.");
+      if ((k === "live" || k === "cease") && !validDate(x)) bad(`${label} needs a real date in the form 2026-12-31.`);
+      if (k === "serial" && /\s/.test(x)) bad("Serial number has a space in it. Check it, or ask to skip this check.", true);
+      if (k === "name" && x.length > 80) bad("Site name can be up to 80 characters.");
+      if (k === "model" && !MODELS.includes(x)) bad(`Model "${x}" isn't on the list.`);
+      if (k === "country" && !COUNTRIES.includes(x)) bad(`Country "${x}" isn't on the list.`);
+      if (k === "reason" && !REASONS[action].includes(x)) bad(`Reason "${x}" isn't on the list.`);
+      if (action === "Amend" && extractAt && rec.changed[k] && rec.changed[k] > extractAt) fail(i, "CHK-06", `${label} changed on ${nice(rec.changed[k])}, after your extract. It is now ${rec[k] || "empty"}. Take a new extract.`);
+    });
+    // links
+    const siteOk = s => { const n = rowRef(s); if (n >= 0) return rows[n] && rows[n].type === "Site" && n !== i; const x = get(s); return x && x.type === "Site" && x.account === account && x.status === "Live"; };
+    if (action === "Add") {
+      if (r.type !== "Site" && v("site") && !siteOk(v("site"))) fail(i, "CHK-07", `Site ${v("site")} isn't live on this account.`);
+      if (r.type === "Circuit") {
+        const n = rowRef(v("device")), d = n >= 0 ? rows[n] : get(v("device")), ds = n >= 0 ? String(d?.v.site || "").trim() : d?.site;
+        if (v("device") && (!d || d.type !== "Device" || (n < 0 && (d.status !== "Live" || d.account !== account)))) fail(i, "CHK-07", `Device ${v("device")} isn't live on this account.`);
+        else if (v("device") && v("site") && ds.toUpperCase().replace(/\s/g, "") !== v("site").toUpperCase().replace(/\s/g, "")) fail(i, "CHK-07", `Device ${v("device")} isn't at site ${v("site")}.`);
+        if (v("contract") && v("contract") !== db.accounts[account].contract) fail(i, "CHK-07", `Contract ${v("contract")} isn't on this account.`);
+      }
+    }
+    if (action === "Reopen") {
+      if (rec.ceased && Math.round((toDate(db.now) - toDate(rec.ceased)) / 864e5) > REOPEN_DAYS) fail(i, "CHK-11", `Ceased on ${nice(rec.ceased)}, more than ${REOPEN_DAYS} days ago. Add it as a new record.`);
+      ["site", "device"].forEach(k => { const p = rec[k] && get(rec[k]); if (p && p.status !== "Live" && inSheet(p.id) < 0) fail(i, "CHK-07", `${p.type} ${p.id} isn't live. Add it to the sheet too.`); });
+    }
+    if (action === "Cease") {
+      if (rec.billed && validDate(v("cease")) && v("cease") < rec.billed) fail(i, "CHK-10", `The last bill is dated ${nice(rec.billed)}. Use ${rec.billed} or later.`);
+      const left = Object.values(db.records).filter(x => x.status === "Live" && x.id !== id && (r.type === "Site" ? x.site === id : r.type === "Device" ? x.device === id : false) && inSheet(x.id) < 0);
+      if (left.length) fail(i, "CHK-09", `Still live on ${id}: ${left.map(x => x.id).join(", ")}. Add ${left.length === 1 ? "it" : "them"} to the sheet.`);
+    }
+    if (rec) { const o = db.orders.find(o => o.record === id && day(db.now) < o.closes); if (o) out[i].holds.push(`Order ${o.no} on ${id} is still open. This row will load when it closes.`); }
+  });
+  // a skipped format check stops failing the row, and stays in view
+  out.forEach((o, i) => { const s = rows[i].skip; if (s && o.status === "Failed" && o.msgs.every(m => m.skip)) { o.status = "Pass"; o.msgs = [{ chk: "CHK-02", text: s.ok ? `Check skipped, agreed by ${s.ok}. Reason: ${s.why}` : `Asked to skip this check. Reason: ${s.why}` }]; } });
+  out.forEach(o => { if (o.status !== "Failed" && o.holds.length) { o.status = "Held"; o.msgs.push(...o.holds.map(text => ({ chk: "CHK-08", text }))); } });
+  // rows that depend on another row wait with it
+  const stuck = i => out[i] && !["Pass", "Loaded"].includes(out[i].status);
+  const wait = (i, n) => { if (out[i].status === "Pass") { out[i].status = "Waiting"; out[i].block = n; out[i].msgs.push({ chk: "", text: `Waiting for row ${n + 1}.` }); return true; } return false; };
+  if (action === "Add") for (let again = true; again;) { again = false; rows.forEach((r, i) => [r.v.site, r.v.device].forEach(x => { const n = rowRef(x); if (n >= 0 && stuck(n) && wait(i, n)) again = true; })); }
+  if (action === "Cease" || action === "Reopen") {
+    const groups = {}; rows.forEach((r, i) => { const x = !r.loaded && get((r.id || "").trim()); if (x) (groups[x.type === "Site" ? x.id : x.site] ||= []).push(i); });
+    Object.entries(groups).forEach(([s, g]) => { if (!g.some(i => rows[i].id.trim() === s)) return; const b = g.find(i => out[i].status === "Failed") ?? g.find(i => out[i].status === "Held"); if (b !== undefined) g.forEach(i => wait(i, b)); });
+    if (action === "Reopen") rows.forEach((r, i) => { const x = get((r.id || "").trim()); if (!x) return; [x.site, x.device].forEach(p => { const n = p ? inSheet(p) : -1; if (n >= 0 && stuck(n)) wait(i, n); }); });
+  }
+  return out;
+}
+
+// ---------- requests ----------
+const log = (db, q, who, text) => q.log.push({ at: db.now, who, text });
+const tick = db => { const [d, t] = db.now.split("T"); let [h, m] = t.split(":").map(Number); m++; if (m > 59) { m = 0; h++; } db.now = `${d}T${pad(h)}:${pad(m)}`; };
+const open = q => !["Done", "Rejected", "Draft", "Withdrawn", "Undone"].includes(q.stage);
+const needsOk = q => q.rows.filter(r => !r.approved && !r.loaded);
+const chain = (db, q) => { const a = db.accounts[q.account]; return [a.owner, a.deputy].filter(Boolean); };
+function applyChecks(db, q) { renumber(q); const res = checkRows(db, q.account, q.action, q.rows, q.extractAt); q.rows.forEach((r, i) => { if (!r.loaded) r.res = res[i]; }); }
+function renumber(q) { q.rows.forEach((r, i) => { r.n = i + 1; }); }
+function newRequest(db, { by, account, action, rows, extractAt, title }) {
+  const q = { id: `CR-${db.nextReq++}`, by, account, action, title: title || "", rows: rows.map(r => ({ type: r.type, id: r.id || "", v: { ...r.v }, approved: false, loaded: false, res: { status: "Pass", msgs: [] } })), extractAt: extractAt || db.now, stage: "Draft", raised: "", editors: [], log: [], waited: 0, analyst: "" };
+  db.requests.push(q); renumber(q); applyChecks(db, q); return q;
+}
+function submit(db, q, who) {
+  if (!db.people.requester.includes(who)) return "Only a requester can send a request for approval.";
+  if (!q.rows.length) return "The sheet is empty.";
+  if (q.rows.length > MAX_ROWS) return `A sheet can have up to ${MAX_ROWS} rows. Split it into several requests.`;
+  applyChecks(db, q);
+  if (q.rows.some(r => !r.loaded && r.res.status === "Failed")) return "Fix the failed rows, or set them aside.";
+  const a = db.accounts[q.account];
+  if (!a.owner) return `${a.name} has no account manager on record. This stays a draft until the admin adds one.`;
+  if (!q.raised) { q.raised = db.now; log(db, q, who, `Sent ${plural(q.rows.length, "row")} for approval`); } else log(db, q, who, `Sent ${plural(needsOk(q).length, "changed row")} back for approval`);
+  const ask = q.rows.filter(r => !r.loaded && r.skip && !r.skip.ok);
+  if (ask.length) { q.stage = "Skip"; log(db, q, "Portal", `${plural(ask.length, "skipped check")} for the admin to agree first`); tick(db); return ""; }
+  toApprover(db, q); tick(db); return "";
+}
+function toApprover(db, q) {
+  const a = db.accounts[q.account], c = chain(db, q); if (!c.length) { q.approver = ""; q.stage = "Chase"; return; }
+  q.approver = c[0]; q.level = c[0] === a.owner ? 0 : 1; q.askedAt = db.now; q.askedFirst = db.now; q.stage = "Approval";
+  if (c[0] !== a.owner) log(db, q, "Portal", "Went to the deputy, because the account has no account manager");
+}
+function askSkip(db, q, r, why) { if (!(why || "").trim()) return "Say why the value is right as it is."; r.skip = { why: why.trim(), ok: "" }; r.approved = false; applyChecks(db, q); return ""; }
+// ---------- the admin, and the one analyst who is the admin's backup ----------
+const needsAdmin = q => ["Skip", "Assign", "Chase"].includes(q.stage) || !!q.undo;
+const ownLoad = (q, who) => !!q.undo && (q.undo.by === who || (q.loadedBy || []).includes(who));
+const covering = (db, q) => db.away && !ownLoad(q, db.backup);
+const adminFor = (db, q) => covering(db, q) ? db.backup : db.people.admin[0];
+// Says why this person can't do the admin's part on this request, or "" if they can.
+function mayAct(db, q, who) {
+  if (db.people.admin.includes(who)) return "";
+  if (who !== db.backup) return "Only the admin or the admin's backup can do this.";
+  if (ownLoad(q, who)) return `You loaded this or asked for the undo, so ${db.people.admin[0]} has to decide.`;
+  return covering(db, q) ? "" : `${db.people.admin[0]} isn't marked as away, so this one stays with the admin.`;
+}
+const logAdmin = (db, q, who, text) => log(db, q, who, db.people.admin.includes(who) ? text : `${text} (as the admin's backup)`);
+function setBackup(db, who, person) {
+  if (!db.people.admin.includes(who)) return "Only the admin can change the backup.";
+  if (!db.people.analyst.includes(person)) return "Choose one analyst. There is always a backup.";
+  db.backup = person; tick(db); return "";
+}
+function setAway(db, who, away) { if (!db.people.admin.includes(who)) return "Only the admin can change this."; db.away = away; tick(db); return ""; }
+// The admin agrees or refuses skipped checks before the account manager sees the request.
+function decideSkip(db, q, who, yes, why) {
+  if (q.stage !== "Skip") return "There is no skipped check to agree."; const no = mayAct(db, q, who); if (no) return no; if (who === q.by || q.editors.includes(who)) return "You can't agree a skip on a request you raised or edited.";
+  if (!yes && !(why || "").trim()) return "Give a reason, so the requester knows what to change.";
+  const ask = q.rows.filter(r => r.skip && !r.skip.ok);
+  if (yes) { ask.forEach(r => { r.skip.ok = who; }); q.skipped = (q.skipped || 0) + ask.length; applyChecks(db, q); logAdmin(db, q, who, `Agreed ${plural(ask.length, "skipped check")}`); toApprover(db, q); }
+  else { ask.forEach(r => { r.skip = null; }); applyChecks(db, q); q.stage = "Requester"; q.returned = (q.returned || 0) + 1; q.back = `${who} said no to skipping a check: ${why.trim()}`; logAdmin(db, q, who, `Said no to skipping a check: ${why.trim()}`); }
+  tick(db); return "";
+}
+// A new account manager or deputy also takes over the requests already waiting for an answer.
+function setPeople(db, id, owner, deputy, who) {
+  if ([owner, deputy].some(p => p && !db.people.owner.includes(p))) return "Only an account manager can be chosen here.";
+  if (owner && owner === deputy) return "The account manager and the deputy have to be different people.";
+  Object.assign(db.accounts[id], { owner, deputy });
+  db.requests.filter(q => q.account === id && q.stage === "Approval" && !chain(db, q).includes(q.approver)).forEach(q => { const was = q.approver, since = q.askedFirst; toApprover(db, q); q.askedFirst = since; log(db, q, who, q.approver ? `Moved from ${was} to ${q.approver}` : `Took it from ${was}. Nobody is left to approve it`); });
+  tick(db); return "";
+}
+function decide(db, q, who, yes, why) {
+  if (q.stage !== "Approval" || q.approver !== who) return "This request isn't waiting for you.";
+  if (who === q.by || q.editors.includes(who)) return "You can't approve a request you raised or edited.";
+  if (!yes && !(why || "").trim()) return "Give a reason, so the requester knows what to change.";
+  q.waited += workdays(q.askedFirst, db.now); q.askedFirst = "";
+  if (yes) { const n = needsOk(q).length; needsOk(q).forEach(r => { r.approved = true; }); q.stage = q.analyst ? "Analyst" : "Assign"; log(db, q, who, `Approved ${plural(n, "row")}`); }
+  else { q.stage = "Rejected"; q.closed = db.now; log(db, q, who, `Rejected: ${why.trim()}`); }
+  tick(db); return "";
+}
+function askAgain(db, q, who, person) { const no = mayAct(db, q, who); if (no) return no; q.approver = person; q.askedAt = db.now; q.stage = "Approval"; q.level = 1; logAdmin(db, q, who, `Asked ${person} again`); tick(db); return ""; }
+const loadOf = (db, a) => db.requests.filter(q => q.stage === "Analyst" && q.analyst === a).length;
+const leastBusy = db => [...db.people.analyst].sort((a, b) => loadOf(db, a) - loadOf(db, b))[0];
+function assign(db, q, who, analyst) { const no = mayAct(db, q, who); if (no) return no; const was = q.analyst; q.analyst = analyst; q.stage = "Analyst"; if (!was) q.assigned = db.now; logAdmin(db, q, who, was ? `Moved from ${was} to ${analyst}` : `Given to ${analyst}`); tick(db); return ""; }
+function resolveRef(q, x) { const m = /^ROW\s*(\d+)$/i.exec(x || ""); return m ? q.rows[+m[1] - 1]?.newId || x : x; }
+// Loads every row that passes, sites first, then reads each record back.
+function load(db, q, who, only) {
+  if (q.stage !== "Analyst" || q.analyst !== who) return "This request isn't with you.";
+  if (!only) applyChecks(db, q);
+  const go = q.rows.filter(r => r.approved && (only ? r === only : !r.loaded && r.res.status === "Pass"));
+  if (!go.length) return "No rows are ready to load.";
+  const up = q.action !== "Cease"; go.sort((a, b) => (ORDER[a.type] - ORDER[b.type]) * (up ? 1 : -1));
+  let bad = 0;
+  go.forEach(r => {
+    let rec = db.records[r.id.trim()], want = {};
+    if (q.action === "Add" && !r.newId) {
+      const id = `${{ Site: "ST", Device: "DV", Circuit: "CT" }[r.type]}-${db.nextId[r.type]++}`; r.newId = id;
+      rec = db.records[id] = { type: r.type, id, account: q.account, status: "New", changed: {}, last: "" };
+      fieldsFor(r.type, "Add").forEach(k => { want[k] = resolveRef(q, String(r.v[k] ?? "").trim()); }); want.status = "Live"; r.old = { status: "Ceased" };
+    } else {
+      rec = rec || db.records[r.newId];
+      if (q.action === "Amend") OWN[r.type].forEach(k => { const x = String(r.v[k] ?? "").trim(); if (x) want[k] = x.toUpperCase() === "CLEAR" ? "" : x; });
+      if (q.action === "Cease") want = { status: "Ceased", ceased: r.v.cease.trim() };
+      if (q.action === "Reopen") want = { status: "Live", ceased: "" };
+      if (!r.old) r.old = Object.fromEntries(Object.keys(want).map(k => [k, rec[k] ?? ""]));
+    }
+    if (rec.slip) rec.slip = false; // the first save on this record is lost, to show why the read-back matters
+    else { Object.entries(want).forEach(([k, x]) => { if (rec[k] !== x) rec.changed[k] = db.now; rec[k] = x; }); rec.last = `${q.id}/${r.n}`; }
+    // read back
+    const off = Object.keys(want).filter(k => (rec[k] ?? "") !== want[k]); r.loaded = true; r.loadedAt = db.now;
+    if (off.length) { bad++; r.res = { status: "Not confirmed", msgs: off.map(k => ({ chk: "CHK-13", text: `The load ran, but the inventory still shows ${F[k] || "Status"} as ${rec[k] || "empty"}, not ${want[k] || "empty"}.` })) }; }
+    else r.res = { status: "Loaded", msgs: r.newId ? [{ chk: "", text: `New ID: ${r.newId}` }] : [] };
+  });
+  if (!(q.loadedBy ||= []).includes(who)) q.loadedBy.push(who);
+  q.unconfirmed = (q.unconfirmed || 0) + bad;
+  log(db, q, who, `Loaded ${plural(go.length - bad, "row")}${bad ? `. ${plural(bad, "row")} not confirmed` : ", all confirmed"}`);
+  if (!only) applyChecks(db, q); finish(db, q); tick(db); return "";
+}
+function finish(db, q) { if (q.rows.length && q.rows.every(r => ["Loaded", "Undone"].includes(r.res.status))) { q.stage = "Done"; q.closed = db.now; log(db, q, "Portal", "Every row is loaded and confirmed"); } }
+function sendBack(db, q, who) { applyChecks(db, q); const n = q.rows.filter(r => !r.loaded && r.res.status === "Failed").length; if (!n) return "No rows have failed."; q.stage = "Requester"; q.returned = (q.returned || 0) + 1; q.back = "These rows failed when they were checked again before the load."; log(db, q, who, `Sent ${plural(n, "row")} back to ${q.by}`); tick(db); return ""; }
+function editRow(q, r, who) { r.approved = false; r.skip = null; if (q.raised && who !== q.by && !q.editors.includes(who)) q.editors.push(who); }
+// Takes rows out and keeps every ROW reference pointing at the same row as before.
+function dropRows(q, gone) {
+  const kept = q.rows.filter(r => !gone.includes(r)), old = q.rows;
+  kept.forEach(r => ["site", "device"].forEach(k => { const m = /^ROW\s*(\d+)$/i.exec(String(r.v[k] ?? "").trim()); if (m) { const n = kept.indexOf(old[+m[1] - 1]); r.v[k] = n < 0 ? "" : `ROW ${n + 1}`; } }));
+  q.rows = kept; renumber(q);
+}
+function setAside(db, q, who) { const gone = q.rows.filter(r => !r.loaded && r.res.status === "Failed"); dropRows(q, gone); applyChecks(db, q); if (q.raised) { log(db, q, who, `Set ${plural(gone.length, "row")} aside`); if (needsOk(q).length === 0 && q.rows.some(r => !r.loaded)) q.stage = "Analyst"; if (!q.rows.length) { q.stage = "Withdrawn"; q.closed = db.now; } else finish(db, q); } return gone.length; }
+function askUndo(db, q, who) { q.undo = { by: who, at: db.now }; log(db, q, who, "Asked to undo this load"); tick(db); }
+function decideUndo(db, q, who, yes) {
+  if (!q.undo) return "Nobody has asked to undo this."; const no = mayAct(db, q, who); if (no) return no;
+  if (!yes) { q.undo = null; logAdmin(db, q, who, "Said no to the undo"); tick(db); return ""; }
+  let n = 0, left = 0;
+  q.rows.filter(r => r.loaded && r.res.status !== "Undone").sort((a, b) => ORDER[b.type] - ORDER[a.type]).forEach(r => {
+    const rec = db.records[r.newId || r.id.trim()];
+    if (rec.last && rec.last !== `${q.id}/${r.n}`) { left++; r.res = { ...r.res, msgs: [{ chk: "", text: "Not undone. This record has changed since the load." }] }; return; }
+    Object.entries(r.old).forEach(([k, x]) => { rec[k] = x; rec.changed[k] = db.now; }); if (r.newId) rec.ceased = day(db.now); rec.last = ""; n++; r.res = { status: "Undone", msgs: [{ chk: "", text: r.newId ? `${r.newId} is ceased. Records are never deleted.` : "The old values are back." }] };
+  });
+  q.undo = null;
+  if (n) { q.stage = "Undone"; q.closed = db.now; q.rows.filter(r => !r.loaded).forEach(r => { r.res = { status: "Not loaded", msgs: [{ chk: "", text: "The request was undone before this row loaded." }] }; }); }
+  logAdmin(db, q, who, `Agreed the undo. ${plural(n, "row")} put back${left ? `, ${left} left out because the record has changed since` : ""}`); tick(db); return "";
+}
+// Moves the clock to 9:00 on the next working day and passes on requests nobody answered.
+function nextDay(db) {
+  db.now = `${nextWorkday(db.now)}T09:00`; const told = [];
+  db.requests.forEach(q => {
+    if (q.stage === "Approval" && workdays(q.askedAt, db.now) >= REPLY_DAYS) {
+      const a = db.accounts[q.account], c = chain(db, q);
+      if (q.level === 0 && c.includes(a.deputy)) { q.approver = a.deputy; q.level = 1; q.askedAt = db.now; log(db, q, "Portal", `No reply from ${a.owner} in 1 working day. Passed to ${a.deputy}`); told.push(`${q.id} passed to ${a.deputy}`); }
+      else { log(db, q, "Portal", `No reply from ${q.approver}. Passed to the admin to chase`); q.stage = "Chase"; q.approver = ""; told.push(`${q.id} passed to the admin to chase`); }
+    }
+  });
+  db.orders.filter(o => o.closes === day(db.now)).forEach(o => told.push(`Order ${o.no} on ${o.record} has closed`));
+  return told;
+}
+const age = (db, q) => q.raised ? workdays(q.raised, q.closed || db.now) : 0;
+const waitDays = (db, q) => q.waited + (q.askedFirst && ["Approval", "Chase"].includes(q.stage) ? workdays(q.askedFirst, db.now) : 0);
+const isLate = (db, q) => !!q.raised && q.stage !== "Rejected" && age(db, q) > TARGET;
+const holder = (db, q) => needsAdmin(q) ? adminFor(db, q) : ({ Draft: q.by, Approval: q.approver, Analyst: q.analyst, Requester: q.by }[q.stage] || "");
+const changes = (db, q, r) => q.action === "Amend" ? OWN[r.type].filter(k => String(r.v[k] ?? "").trim()).map(k => ({ label: F[k], was: (r.old ? r.old[k] : db.records[r.id.trim()]?.[k]) || "empty", now: r.v[k].trim().toUpperCase() === "CLEAR" ? "empty" : r.v[k].trim() })) : fieldsFor(r.type, q.action).filter(k => String(r.v[k] ?? "").trim()).map(k => ({ label: F[k], was: "", now: r.v[k] }));
+
+// ---------- requests that are already there on the first day, made by running the real steps ----------
+function seed() {
+  const db = freshDb(), at = t => { db.now = t; }, row = (type, id, v) => ({ type, id, v }), me = "Asha Rowe";
+  const go = o => { const q = newRequest(db, { by: me, ...o }); submit(db, q, q.by); return q; };
+  const run = t => { while (day(db.now) < t) nextDay(db); };
+  at("2026-12-01T10:10");
+  const a = go({ account: "AC-02", action: "Amend", title: "Faster line at Main clinic", rows: [row("Circuit", "CT-311", { speed: "500" }), row("Site", "ST-111", { notes: "Park at the rear" })] });
+  at("2026-12-01T14:00"); decide(db, a, "Lena Ford", true); assign(db, a, "Omar Reid", "Noor Ellis"); at("2026-12-02T11:20"); load(db, a, "Noor Ellis");
+  at("2026-12-03T09:40"); const c = go({ account: "AC-01", action: "Amend", title: "New names for two sites", rows: [row("Site", "ST-102", { name: "Leeds depot" }), row("Site", "ST-103", { name: "Exeter shop" })] });
+  run("2026-12-04"); at("2026-12-04T10:15"); decide(db, c, "Lena Ford", false, "The new names aren't agreed with the customer yet");
+  const e = go({ account: "AC-01", action: "Cease", title: "Old warehouse is closing", rows: [row("Site", "ST-104", { cease: "2026-12-18", reason: "Site closing" }), row("Device", "DV-204", { cease: "2026-12-18", reason: "Site closing" }), row("Circuit", "CT-305", { cease: "2026-12-18", reason: "Site closing" }), row("Circuit", "CT-306", { cease: "2026-12-18", reason: "Site closing" })] });
+  at("2026-12-04T15:30"); decide(db, e, "Daniel Marsh", true); assign(db, e, "Omar Reid", "Kit Barlow");
+  run("2026-12-08"); at("2026-12-08T09:20"); go({ account: "AC-01", action: "Amend", title: "Swap the router at North depot", rows: [row("Device", "DV-202", { model: "Router R400", serial: "SN77102" })] });
+  at("2026-12-08T10:00"); const b = go({ account: "AC-01", action: "Amend", title: "Speed upgrade for three lines", rows: [row("Circuit", "CT-302", { speed: "200" }), row("Circuit", "CT-303", { speed: "200" }), row("Circuit", "CT-304", { speed: "200" })] });
+  at("2026-12-08T13:10"); decide(db, b, "Daniel Marsh", true); assign(db, b, "Omar Reid", "Kit Barlow");
+  run("2026-12-09"); at("2026-12-09T11:00"); const f = go({ account: "AC-02", action: "Amend", title: "New serial numbers", rows: [row("Device", "DV-211", { serial: "SN88411" }), row("Device", "DV-212", { serial: "SN88412" })] });
+  at("2026-12-09T16:20"); go({ account: "AC-01", action: "Reopen", title: "Bring back the second line at North depot", rows: [row("Circuit", "CT-307", { reason: "Customer staying" })] });
+  run("2026-12-10"); at("2026-12-10T08:30"); decide(db, f, f.approver, true);
+  at("2026-12-10T08:40"); go({ account: "AC-01", action: "Add", title: "New shop in Bath", rows: [row("Site", "", { name: "Bath shop", address: "15 Bridge Street, Bath", postcode: "BA2 4MV", country: "United Kingdom" }), row("Device", "", { site: "ROW 1", model: "Router R200", serial: "SN90115" }), row("Circuit", "", { site: "ROW 1", device: "ROW 2", contract: "CN-501", speed: "100", live: "2027-01-11" })] });
+  at("2026-12-10T08:50"); const k = newRequest(db, { by: me, account: "AC-01", action: "Amend", title: "Older switch at Head office", rows: [row("Device", "DV-205", { serial: "AX 4410" })] }); askSkip(db, k, k.rows[0], "The maker prints a space in this serial number"); submit(db, k, me);
+  newRequest(db, { by: me, account: "AC-03", action: "Amend", title: "Faster line at Hill school", rows: [row("Circuit", "CT-321", { speed: "200" })] });
+  at("2026-12-10T09:00"); return db;
+}
+
+// Screens for the bulk change portal. All rules live in engine.js.
+const KEY = "bulk-change-portal-6", $ = s => document.querySelector(s);
+const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ROLES = { requester: "Requester", owner: "Account manager", admin: "Admin", analyst: "Analyst" };
+const SLUG = { requester: "requester", owner: "account-manager", admin: "admin", analyst: "analyst" };
+const DOES = { requester: "Fills in the sheet, fixes the rows that fail and follows the request.", owner: "Sees the old and new values, then approves or rejects.", admin: "Sees every request, gives them to analysts and unblocks the stuck ones.", analyst: "Loads approved requests and checks that each record changed." };
+const TABS = { requester: [["mine", "My requests"], ["new", "New request"]], owner: [["approve", "To approve"], ["decided", "Decided"]], admin: [["dash", "Dashboard"], ["owners", "Account managers"], ["backup", "Backup"]], analyst: [["work", "My work"], ["finished", "Finished"]] };
+const STAGE = { Draft: ["Draft", ""], Approval: ["Waiting for approval", "wait"], Chase: ["No reply, to chase", "bad"], Skip: ["Skipped check to agree", "wait"], Assign: ["Waiting for an analyst", "wait"], Analyst: ["With an analyst", ""], Requester: ["Back with the requester", "bad"], Done: ["Done", "ok"], Rejected: ["Rejected", "bad"], Withdrawn: ["Withdrawn", ""], Undone: ["Undone", ""] };
+const TRY = {
+  requester: ["Start a request for Marlowfinch Stores and choose “Fill it with mistakes” to see every check.", "Open the Fennimarsh Schools draft. It can't go anywhere until the admin adds an account manager.", "Send a request, sign out, and sign in as Daniel Marsh to approve it."],
+  owner: ["Approve “New shop in Bath”, then follow it as the admin and the analyst.", "Leave a request alone and press “Next working day”. It moves to the deputy, then to the admin."],
+  admin: ["Agree or refuse the skipped check on “Older switch at Head office”.", "Give “New serial numbers” to the least busy analyst.", "Chase the request nobody answered.", "Add an account manager for Fennimarsh Schools.", "Open Backup and say you are away. Then sign in as Sam Doyle, an analyst, who gets an Admin backup page."],
+  analyst: ["Load “Speed upgrade for three lines”. One save is set up to get lost, so the read-back catches it.", "Open “Old warehouse is closing”. One open order holds the whole site until 14 December.", "Sign in as Sam Doyle, the admin's backup. The Admin backup page is only there while the admin is away."],
+};
+// The records are shared by every tab. Who is signed in belongs to one tab, so four tabs can hold four people.
+const OUT = { role: "", me: "", tab: "", open: "", stage: "", analyst: "" };
+let db, ui, hold = false;
+const fresh = () => { db = seed(); ui = { ...OUT }; };
+const save = () => { if (hold) return; try { localStorage.setItem(KEY, JSON.stringify(db)); sessionStorage.setItem(KEY, JSON.stringify(ui)); } catch { /* private window: the portal still works, it just forgets */ } };
+try { const s = JSON.parse(localStorage.getItem(KEY)), u = JSON.parse(sessionStorage.getItem(KEY)); fresh(); if (s?.requests) db = s; if (db.people[u?.role]?.includes(u.me)) ui = u; } catch { fresh(); }
+const asked = () => Object.keys(SLUG).find(r => location.hash === `#${SLUG[r]}`) || "";
+const tabs = () => ui.role === "analyst" && me() === db.backup && db.away ? [...TABS.analyst, ["cover", "Admin backup"]] : TABS[ui.role];
+const adminNow = () => db.away ? `${db.backup}, the admin's backup` : `${db.people.admin[0]}, the admin`;
+const canDo = q => (ui.role === "admin" || ui.role === "analyst") && !mayAct(db, q, me());
+const me = () => ui.me, req = id => db.requests.find(q => q.id === id);
+const name = q => q.title || `${q.action} ${plural(q.rows.length, "record")}`;
+const stagePill = q => `<span class="pill ${STAGE[q.stage][1]}">${q.undo ? "Undo asked for" : STAGE[q.stage][0]}</span>`;
+const CLS = { Pass: "ok", Loaded: "ok", Failed: "bad", "Not confirmed": "bad", Held: "wait", Waiting: "wait", Undone: "", "Not loaded": "" };
+const pill = s => `<span class="pill ${CLS[s] ?? ""}">${s === "Pass" ? "Ready" : s}</span>`;
+const say = (t, bad) => { $("#say").innerHTML = t ? `<p class="${bad ? "bad" : ""}">${esc(t)}</p>` : ""; };
+const opts = (list, cur) => list.map(x => `<option${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
+const clock = () => { const d = toDate(db.now); return `${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()]} ${nice(db.now)} ${d.getUTCFullYear()}, ${db.now.slice(11)}`; };
+const daysCell = q => q.raised ? `${plural(age(db, q), "day")}${isLate(db, q) ? ' <span class="pill bad">Late</span>' : ""}` : "Not sent";
+
+function table(list, none) {
+  if (!list.length) return `<p class="box soft">${none}</p>`;
+  return `<div class="scroll"><table><thead><tr><th>Request</th><th>Account</th><th>Stage</th><th>Who has it</th><th>Since raised</th><th>Waiting for approval</th></tr></thead><tbody>${list.map(q => `<tr><td><button class="link" data-act="open" data-id="${q.id}">${esc(name(q))}</button><div class="soft small">${q.id}, ${plural(q.rows.length, "row")}</div></td><td>${esc(db.accounts[q.account].name)}</td><td>${stagePill(q)}</td><td>${esc(holder(db, q) || "Nobody, it's closed")}</td><td class="n">${daysCell(q)}</td><td class="n">${q.raised ? plural(waitDays(db, q), "day") : ""}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const newest = l => [...l].reverse();
+const link = q => `<button class="link" data-act="open" data-id="${q.id}">${esc(name(q))}</button><div class="soft small">${q.id}, ${plural(q.rows.length, "row")}</div>`;
+const list = (heads, rows, none) => rows.length ? `<div class="scroll"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="box soft">${none}</p>`;
+const ago = q => age(db, q) ? `${plural(age(db, q), "working day")} ago` : "today";
+const waiting = (r, p) => db.requests.filter(q => r === "requester" ? q.by === p && q.stage === "Requester" : r === "owner" ? q.stage === "Approval" && q.approver === p : r === "admin" ? needsAdmin(q) && !covering(db, q) : (q.stage === "Analyst" && q.analyst === p && !q.undo) || (p === db.backup && needsAdmin(q) && covering(db, q))).length;
+// The account manager's page: each request with its first few changes.
+function askBox(q) {
+  const rows = needsOk(q), next = chain(db, q)[1], show = rows.slice(0, 3).map(r => `<li><b>${esc(r.id || `New ${r.type.toLowerCase()}`)}</b> ${changes(db, q, r).filter(c => q.action !== "Add" || OWN[r.type].some(k => F[k] === c.label)).slice(0, 2).map(c => `${c.label}: ${q.action === "Amend" ? `<span class="was">${esc(c.was)}</span> to ` : ""}<b>${esc(c.now)}</b>`).join(", ")}</li>`).join("");
+  return `<div class="box"><h2><button class="link" data-act="open" data-id="${q.id}">${esc(name(q))}</button></h2><p class="soft">${esc(db.accounts[q.account].name)}. ${esc(q.by)} asked ${ago(q)}.</p><p><b>${q.action} ${plural(rows.length, "record")}</b></p><ul class="chg">${show}${rows.length > 3 ? `<li>and ${rows.length - 3} more</li>` : ""}</ul><p class="soft">${q.level === 0 && next ? `With no reply in 1 working day, it goes to ${esc(next)}.` : "With no reply in 1 working day, it goes to the admin."}</p><button class="main" data-act="open" data-id="${q.id}">Look and decide</button></div>`;
+}
+// The analyst's page: each request with how many rows can load now.
+function workBox(q) {
+  applyChecks(db, q); const n = s => q.rows.filter(r => r.res.status === s).length, left = TARGET - age(db, q);
+  const bits = [["Pass", "ready to load"], ["Loaded", "loaded"], ["Held", "held by an open order"], ["Waiting", "waiting for another row"], ["Failed", "failed"], ["Not confirmed", "not confirmed"]].filter(([s]) => n(s)).map(([s, t]) => `<span class="pill ${CLS[s]}">${n(s)} ${t}</span>`).join(" ");
+  return `<div class="box work"><div><h2><button class="link" data-act="open" data-id="${q.id}">${esc(name(q))}</button></h2><p class="soft">${q.id}, ${esc(db.accounts[q.account].name)}, ${q.action.toLowerCase()}, ${plural(q.rows.length, "row")}</p><p>${bits}</p></div><div class="due"><b>${left < 0 ? "Late" : left ? plural(left, "working day") : "Due today"}</b>${left > 0 ? "left" : left < 0 ? `by ${plural(-left, "working day")}` : ""}</div></div>`;
+}
+const head = (t, sub) => `<h1 tabindex="-1">${esc(t)}</h1><p class="soft">${sub}</p>`;
+const tips = () => `<details><summary>What to try as the ${ROLES[ui.role].toLowerCase()}</summary><ul>${TRY[ui.role].map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
+
+function board(title, sub) {
+  const live = db.requests.filter(open), n = s => live.filter(q => q.stage === s).length, late = live.filter(q => isLate(db, q)).length;
+  const need = db.requests.filter(q => needsAdmin(q) && canDo(q)), max = Math.max(1, ...db.people.analyst.map(a => loadOf(db, a)));
+  const shut = db.requests.filter(q => q.stage === "Done"), raised = db.requests.filter(q => q.raised);
+  const list = newest(db.requests.filter(q => (!ui.stage || q.stage === ui.stage) && (!ui.analyst || q.analyst === ui.analyst)));
+  return head(title, sub) + tips()
+    + `<div class="tiles"><div class="tile"><b>${live.length}</b>Open</div><div class="tile"><b>${n("Approval") + n("Chase")}</b>Waiting for approval</div><div class="tile"><b>${n("Assign")}</b>Waiting for an analyst</div><div class="tile ${late ? "bad" : ""}"><b>${late}</b>Late (over ${TARGET} working days)</div></div>
+    <h2>Needs you</h2>${need.length ? need.map(q => needBox(q)).join("") : '<p class="box soft">Nothing needs you right now.</p>'}
+    <h2>Open work for each analyst</h2><div class="bars">${db.people.analyst.map(a => `<span>${esc(a)}</span><span class="bar"><i style="width:${loadOf(db, a) / max * 100}%"></i></span><b>${loadOf(db, a)}</b>`).join("")}</div>
+    <h2>All requests</h2><div class="row"><label>Stage<select data-set="stage"><option value="">All stages</option>${Object.entries(STAGE).map(([k, s]) => `<option value="${k}"${ui.stage === k ? " selected" : ""}>${s[0]}</option>`).join("")}</select></label><label>Analyst<select data-set="analyst"><option value="">All analysts</option>${opts(db.people.analyst, ui.analyst)}</select></label></div>${table(list, "No requests match.")}
+    <h2>How it is going</h2><ul class="facts"><li><b>${shut.filter(q => !isLate(db, q)).length} of ${shut.length}</b> finished within ${TARGET} working days</li><li><b>${raised.filter(q => !q.returned).length} of ${raised.length}</b> never sent back</li><li><b>${db.requests.reduce((s, q) => s + (q.unconfirmed || 0), 0)}</b> rows not confirmed after a load</li><li><b>${db.requests.reduce((s, q) => s + (q.skipped || 0), 0)}</b> skipped checks agreed</li></ul>`;
+}
+const VIEWS = {
+  start: () => `<h1 tabindex="-1">Bulk change portal</h1><p class="lead">Staff at a telecom provider use this to change many customer records in one go. The requester asks, the account manager approves, the admin gives the request to an analyst, and the analyst loads it.</p><p class="lead">Each of them signs in to a different page and can't open anyone else's.</p>
+    <h2>Sign in</h2><div class="doors">${Object.entries(ROLES).map(([k, t]) => `<div class="door" data-role="${k}"><h3>${t}</h3><p>${DOES[k]}</p>${db.people[k].map(p => { const n = waiting(k, p); return `<button data-act="in" data-id="${k}" data-who="${esc(p)}">${esc(p)}${n ? `<span class="small">${n} waiting</span>` : ""}</button>`; }).join("")}</div>`).join("")}</div>
+    <h2>About this version</h2><p class="lead">This is a practice portal by Manali Aranke, made for anyone who wants to try the process. There are no passwords, and the company, people and records are made up. To follow one request from start to finish, sign in as the requester first.</p>`,
+  mine: () => head("My requests", "Every request you have raised, and who has it now.") + tips() + table(newest(db.requests.filter(q => q.by === me())), "You haven't raised a request yet. Start with New request."),
+  new: () => head("New request", "Choose the account and the kind of change. The sheet comes next.") + `<form id="start" class="box"><div class="row"><label>Account<select name="account">${Object.entries(db.accounts).map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join("")}</select></label><label>What do you want to do?<select name="action"><option value="Amend">Amend records</option><option value="Add">Add records</option><option value="Cease">Cease records</option><option value="Reopen">Reopen ceased records</option></select></label><label class="grow">Short title<input type="text" name="title" maxlength="80" placeholder="Speed upgrade for two lines"></label><button class="main">Start the sheet</button></div></form>`,
+  approve: () => head("To approve", "You see what will change before you decide. After 1 working day without a reply, a request moves on.") + tips() + (db.requests.filter(q => q.stage === "Approval" && q.approver === me()).map(askBox).join("") || '<p class="box soft">Nothing is waiting for you.</p>'),
+  decided: () => head("Decided", "Requests you have approved or rejected.") + list(["Request", "Account", "Your answer", "When"], newest(db.requests).flatMap(q => newest(q.log).filter(l => l.who === me() && /^(Approved|Rejected)/.test(l.text)).map(l => [link(q), esc(db.accounts[q.account].name), esc(l.text), `${nice(l.at)}, ${l.at.slice(11)}`])), "You haven't decided on any requests yet."),
+  dash: () => board("Dashboard", db.away ? `You are marked as away. ${esc(db.backup)} can act on everything here too.` : "Every request, and the ones that need you."),
+  owners: () => head("Account managers", "The account manager approves changes. The deputy steps in when they don't reply. Neither of them can raise a request.") + `<div class="scroll"><table><thead><tr><th>Account</th><th>Account manager</th><th>Deputy</th><th></th></tr></thead><tbody>${Object.entries(db.accounts).map(([k, a]) => `<tr><td>${esc(a.name)}${a.owner ? "" : '<div><span class="pill bad">No account manager</span></div>'}</td>${["owner", "deputy"].map(f => `<td><select id="${f}-${k}" aria-label="${f === "owner" ? "Account manager" : "Deputy"} for ${esc(a.name)}"><option value="">Nobody</option>${opts(db.people.owner, a[f])}</select></td>`).join("")}<td><button data-act="saveowner" data-id="${k}">Save</button></td></tr>`).join("")}</tbody></table></div>`,
+  backup: () => head("Backup", `${esc(db.backup)} is the admin's backup. There is always one, and it is always an analyst.`)
+    + `<div class="box"><h2>${db.away ? "You are away" : "Are you going to be away?"}</h2><p>${db.away ? `${esc(db.backup)} has everything that needs you. You can still act on it yourself.` : `${esc(db.backup)} takes over everything that needs you until you say you are back.`}</p><button class="main" data-act="away">${db.away ? "I'm back" : "I'm away"}</button></div>
+    <div class="box"><h2>Change the backup</h2><div class="row"><label>Analyst<select id="backup">${opts(db.people.analyst, db.backup)}</select></label><button data-act="savebackup">Save</button></div></div>
+    <h2>What the backup can't do</h2><ul><li>Agree to undo a load they did or asked to undo. That waits for you.</li><li>Change who approves for an account.</li><li>Approve a change.</li></ul>`,
+  cover: () => board("Admin backup", `${esc(db.people.admin[0])} is away, so you look after every request.`),
+  work: () => head("My work", "Requests the admin gave you. Each one is checked again when you open it.") + tips() + (db.requests.filter(q => q.stage === "Analyst" && q.analyst === me()).map(workBox).join("") || '<p class="box soft">You have no open requests.</p>'),
+  finished: () => head("Finished", "Requests you have loaded. You can still ask to undo one.") + list(["Request", "Account", "Result", "Finished"], newest(db.requests.filter(q => q.analyst === me() && ["Done", "Undone"].includes(q.stage))).map(q => [link(q), esc(db.accounts[q.account].name), stagePill(q), q.closed ? nice(q.closed) : ""]), "Nothing finished yet."),
+};
+function needBox(q, inside) {
+  const title = inside ? `<h2>${q.undo ? "Undo this load?" : { Skip: "A skipped check to agree", Chase: "Chase the approval", Assign: "Give it to an analyst" }[q.stage]}</h2>` : `<h2><button class="link" data-act="open" data-id="${q.id}">${esc(name(q))}</button></h2><p class="soft">${q.id}, ${esc(db.accounts[q.account].name)}, ${plural(q.rows.length, "row")}, raised ${age(db, q) ? `${plural(age(db, q), "working day")} ago` : "today"}</p>`;
+  if (q.stage === "Skip") return `<div class="box">${title}<p>${esc(q.by)} asks to skip a format check. If you agree, the account manager still has to approve the change.</p>${rowsTable(q, q.rows.filter(r => r.skip && !r.skip.ok))}<label class="fld" style="margin:14px 0">Reason, if you say no<input type="text" id="nope-${q.id}"></label><div class="row"><button class="main" data-act="skipyes" data-id="${q.id}">Agree to skip it</button><button data-act="skipno" data-id="${q.id}">Say no</button></div></div>`;
+  if (q.undo) return `<div class="box">${title}<p>${esc(q.undo.by)} asks to undo this load.</p><div class="row"><button class="main" data-act="undoyes" data-id="${q.id}">Agree to the undo</button><button data-act="undono" data-id="${q.id}">Say no</button></div></div>`;
+  if (q.stage === "Chase") { const c = chain(db, q); return `<div class="box">${title}<p>Nobody replied in time. You can ask again, but you can't approve it yourself.</p><div class="row"><label>Ask<select id="chase-${q.id}">${opts(c)}</select></label><button class="main" data-act="chase" data-id="${q.id}">Ask again</button></div></div>`; }
+  return `<div class="box">${title}<div class="row"><label>Analyst<select id="to-${q.id}">${db.people.analyst.map(a => `<option value="${esc(a)}"${a === leastBusy(db) ? " selected" : ""}>${esc(a)} (${loadOf(db, a)} open)</option>`).join("")}</select></label><button class="main" data-act="assign" data-id="${q.id}">Give it to them</button></div></div>`;
+}
+
+// ---------- one request ----------
+const canEdit = q => ui.role === "requester" && q.by === me() && ["Draft", "Requester"].includes(q.stage);
+const usedCols = q => { const t = new Set(q.rows.map(r => r.type)); return columnsFor(q.action).filter(k => [...t].some(x => fieldsFor(x, q.action).includes(k))); };
+const rowMsg = r => r.res.msgs.map(m => `<div>${esc(m.text)}${m.chk ? ` <span class="soft">${m.chk}</span>` : ""}</div>`).join("");
+function cell(q, r, i, k) {
+  if (!fieldsFor(r.type, q.action).includes(k)) return '<td class="na" aria-label="Not used">–</td>';
+  const v = r.v[k] ?? "", label = `Row ${i + 1}, ${F[k]}`, list = { model: MODELS, country: COUNTRIES, reason: REASONS[q.action] }[k], now = q.action === "Amend" ? db.records[(r.id || "").trim()]?.[k] : "";
+  if (list) return `<td><select data-i="${i}" data-k="${k}" aria-label="${label}"><option value="">${now ? `Now: ${esc(now)}` : "Choose"}</option>${opts(v && !list.includes(v) ? [v, ...list] : list, v)}</select></td>`;
+  const hint = now ? `Now: ${now}` : { live: "2026-12-31", cease: "2026-12-31", site: "ST-101 or ROW 1", device: "DV-201 or ROW 2", contract: db.accounts[q.account].contract, postcode: "BS1 4CV" }[k] || "";
+  return `<td class="${["name", "address", "notes"].includes(k) ? "wide" : ""}"><input type="text" data-i="${i}" data-k="${k}" aria-label="${label}" value="${esc(v)}" placeholder="${esc(hint)}"></td>`;
+}
+function sheet(q) {
+  if (!q.rows.length) return '<p class="box soft">The sheet is empty. Add records above, or upload a sheet.</p>';
+  const cols = usedCols(q), add = q.action === "Add";
+  return `<div class="scroll"><table class="sheet"><thead><tr><th>Row</th><th>Record</th>${add ? "" : "<th>Record ID</th>"}<th>Check</th>${cols.map(k => `<th>${F[k]}${add && OPTIONAL.includes(k) ? " (optional)" : ""}</th>`).join("")}<th><span class="soft small">Remove</span></th></tr></thead><tbody>${q.rows.map((r, i) => r.loaded ? "" : `<tr><td>${i + 1}</td><td>${r.type}</td>${add ? "" : `<td><input type="text" data-i="${i}" data-k="id" aria-label="Row ${i + 1}, Record ID" value="${esc(r.id)}"></td>`}<td id="s-${i}"></td>${cols.map(k => cell(q, r, i, k)).join("")}<td><button data-act="drop" data-i="${i}" aria-label="Remove row ${i + 1}">Remove</button></td></tr><tr class="m" id="m-${i}"><td colspan="${cols.length + (add ? 4 : 5)}"></td></tr>`).join("")}</tbody></table></div><p id="sum" class="soft" role="status"></p>`;
+}
+// Updates the results without redrawing the inputs, so the cursor stays where it is.
+function paint(q) {
+  q.rows.forEach((r, i) => { const s = $(`#s-${i}`), m = $(`#m-${i}`); if (!s) return; s.innerHTML = pill(r.res.status); m.className = `m ${{ Held: "wait", Waiting: "wait", Pass: "ok" }[r.res.status] || ""}`; m.firstChild.innerHTML = rowMsg(r) + (r.res.status === "Failed" && r.res.msgs.every(z => z.skip) ? `<div class="row skip"><label>If it is right as it is, say why<input type="text" id="skip-${i}"></label><button data-act="skip" data-i="${i}">Ask to skip this check</button></div>` : ""); m.hidden = !r.res.msgs.length;
+    document.querySelectorAll(`[data-i="${i}"][data-k]`).forEach(x => { const l = (F[x.dataset.k] || "ID").split(" (")[0]; x.classList.toggle("err", r.res.status === "Failed" && r.res.msgs.some(z => z.text.includes(l) || (x.dataset.k === "id" && /CHK-0[345]|CHK-14/.test(z.chk)))); }); });
+  const c = s => q.rows.filter(r => !r.loaded && r.res.status === s).length, bits = [[c("Pass"), "ready"], [c("Failed"), "failed"], [c("Held"), "held by an open order"], [c("Waiting"), "waiting for another row"]].filter(x => x[0]).map(x => x.join(" "));
+  if ($("#sum")) $("#sum").textContent = bits.join(", ") + ".";
+  document.querySelectorAll("[data-needs=fail]").forEach(b => { b.disabled = !c("Failed"); }); document.querySelectorAll("[data-needs=clean]").forEach(b => { b.disabled = !!c("Failed") || !q.rows.length; });
+}
+function editor(q) {
+  const a = db.accounts[q.account], c = chain(db, q), asks = q.rows.some(r => r.skip && !r.skip.ok), add = q.action === "Add", first = q.stage === "Draft";
+  const list = Object.values(db.records).filter(r => r.account === q.account && (q.action === "Reopen" ? r.status === "Ceased" : r.status === "Live") && !q.rows.some(x => x.id.trim() === r.id)).sort((x, y) => (x.site || x.id).localeCompare(y.site || y.id) || ORDER[x.type] - ORDER[y.type] || x.id.localeCompare(y.id));
+  const where = r => r.type === "Site" ? r.name : `${r.type === "Circuit" ? `${r.speed} Mbps` : r.model}, ${db.records[r.site]?.name || ""}`;
+  return `${first ? `<h2>1. Choose the records</h2>${add ? '<p>Each row is a new record. To link a new device or circuit to a new site in this sheet, write ROW and the row number, such as ROW 1.</p><div class="row"><button data-act="addrow" data-type="Site">Add a site row</button><button data-act="addrow" data-type="Device">Add a device row</button><button data-act="addrow" data-type="Circuit">Add a circuit row</button></div>'
+    : `<p>These come from an extract taken now, so the IDs are right.</p>${list.length ? `<div class="pick box">${list.map(r => `<label><input type="checkbox" name="pick" value="${r.id}"><span><b>${r.id}</b> ${esc(where(r))}</span></label>`).join("")}</div><button data-act="pick">Put the ticked records in the sheet</button>` : '<p class="box soft">No other records to choose.</p>'}`}` : `<div class="box"><p>${esc(q.back)}</p><p>Fix the failed rows and send the request back. Only rows you change need approval again.</p></div>`}
+  <h2>${first ? "2. Fill in the sheet" : "Rows to fix"}</h2>${q.action === "Amend" ? '<p class="soft">Leave a field empty to keep it as it is. Write CLEAR to empty the access notes.</p>' : ""}
+  <div class="row">${first ? `<button data-act="csv">Download as CSV</button><button data-act="upload">Upload a CSV</button><input type="file" id="file" accept=".csv,text/csv" hidden>${q.account === "AC-01" ? '<button data-act="sample">Fill it with mistakes</button>' : ""}` : '<button data-act="extract">Take a new extract</button>'}</div>
+  ${sheet(q)}
+  <div class="row"><button data-act="aside" data-needs="fail">Set the failed rows aside</button></div>
+  <h2>${first ? "3. Send it" : "Send it back"}</h2><p>${!a.owner ? `<b>${esc(a.name)} has no account manager on record.</b> You can keep this as a draft. ${esc(db.people.admin[0])}, the admin, can add one.` : c.length ? `${asks ? `First ${esc(adminNow())}, looks at the skipped check. Then it` : "It"} goes to <b>${esc(c[0])}</b>. ${c[1] ? `With no reply in 1 working day, it goes to ${esc(c[1])}.` : "With no reply in 1 working day, the admin chases it."}` : ""}</p><button class="main" data-act="send" data-needs="clean">Send for approval</button>`;
+}
+function rowsTable(q, only) {
+  const rows = only || q.rows, amend = q.action === "Amend", again = ui.role === "analyst" && q.stage === "Analyst" && q.analyst === me();
+  return `<div class="scroll"><table><thead><tr><th>Row</th><th>Record</th><th>${amend ? "Change" : "Details"}</th><th>Result</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n}</td><td class="n">${r.type}<div class="soft small">${esc(r.newId || r.id || "New")}</div></td><td>${changes(db, q, r).map(c => `<div>${c.label}: ${amend ? `<span class="was">${esc(c.was)}</span> to ` : ""}<b>${esc(c.now)}</b></div>`).join("")}</td><td>${pill(r.res.status)}${r.loaded || r.approved || !q.raised ? "" : ' <span class="pill">Not approved yet</span>'}<div class="small">${rowMsg(r)}</div>${again && r.res.status === "Not confirmed" ? `<button data-act="again" data-n="${r.n}">Load this row again</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function detail(q) {
+  if (["Draft", "Requester", "Analyst"].includes(q.stage)) applyChecks(db, q);
+  const a = db.accounts[q.account], ready = q.rows.filter(r => !r.loaded && r.approved && r.res.status === "Pass").length, failed = q.rows.filter(r => !r.loaded && r.res.status === "Failed").length;
+  const mineToOk = ui.role === "owner" && q.stage === "Approval" && q.approver === me(), mineToLoad = ui.role === "analyst" && q.analyst === me() && !(q.undo && canDo(q));
+  let act = "";
+  if (mineToOk) act = `<div class="box"><h2>${plural(needsOk(q).length, "record")} will change</h2>${rowsTable(q, needsOk(q))}<label class="fld" style="margin:14px 0">Reason, if you reject it<textarea id="why" rows="2"></textarea></label><div class="row"><button class="main" data-act="yes">Approve</button><button data-act="no">Reject</button></div></div>`;
+  if (needsAdmin(q)) { if (canDo(q)) act = needBox(q, true); else if (ui.role === "analyst" && me() === db.backup && ownLoad(q, me())) act = `<div class="box"><p>${esc(mayAct(db, q, me()))}</p></div>`; }
+  if (canDo(q) && q.stage === "Analyst" && !q.undo) act = `<div class="box"><h2>Move it to another analyst</h2><div class="row"><label>Analyst<select id="to-${q.id}">${db.people.analyst.filter(x => x !== q.analyst).map(x => `<option value="${esc(x)}">${esc(x)} (${loadOf(db, x)} open)</option>`).join("")}</select></label><button data-act="assign" data-id="${q.id}">Move it</button></div></div>`;
+  if (mineToLoad && q.stage === "Analyst") { const first = q.rows.find(r => r.res.status === "Held"), lost = q.rows.filter(r => r.res.status === "Not confirmed").length; act = `<div class="box"><h2>${ready ? `${plural(ready, "row")} ready to load` : lost ? `${plural(lost, "row")} not confirmed` : "Nothing is ready to load"}</h2><p>${ready ? "Sites load first, then devices, then circuits. Each record is then read back and compared with the sheet."   : lost ? "The record still shows the old value. Load the row again below, or ask to undo the whole load." : first ? `Row ${first.n} is holding it up. ${esc(first.res.msgs[0].text)}` : "See the results below."}</p><div class="row"><button class="main" data-act="load"${ready ? "" : " disabled"}>Load and read back</button>${failed ? `<button data-act="back">Send ${plural(failed, "failed row")} back</button>` : ""}${q.rows.some(r => r.loaded) && !q.undo ? '<button data-act="undo">Ask to undo this load</button>' : ""}</div></div>`; }
+  if (mineToLoad && q.stage === "Done" && !q.undo && q.rows.some(r => r.res.status === "Loaded")) act = '<div class="box"><p>If this load was a mistake, the admin can agree to put the old values back.</p><button data-act="undo">Ask to undo this load</button></div>';
+  return `<p><button class="link" data-act="close">Back to the list</button></p>${head(name(q), `${q.id}, ${esc(a.name)}, ${q.action.toLowerCase()}, raised by ${esc(q.by)}`)}
+  <ul class="facts"><li>${stagePill(q)}</li>${holder(db, q) ? `<li>With <b>${esc(holder(db, q))}</b></li>` : ""}${q.raised ? `<li><b>${plural(age(db, q), "working day")}</b> since it was raised${isLate(db, q) ? ' <span class="pill bad">Late</span>' : ""}</li><li><b>${plural(waitDays(db, q), "day")}</b> of that waiting for approval</li>` : ""}</ul>
+  ${canEdit(q) ? editor(q) : act + (mineToOk ? "" : `<h2>Rows</h2>${q.rows.length ? rowsTable(q) : '<p class="soft">No rows.</p>'}`)}
+  ${q.log.length ? `<h2>History</h2><ol class="log">${newest(q.log).map(l => `<li><span class="soft">${nice(l.at)}, ${l.at.slice(11)}</span><span><b>${esc(l.who)}</b>: ${esc(l.text)}</span></li>`).join("")}</ol>` : ""}`;
+}
+function draw(focus) {
+  const q = ui.open && req(ui.open), on = !!ui.role; if (on && !tabs().some(t => t[0] === ui.tab)) ui.tab = tabs()[0][0];
+  document.body.dataset.role = ui.role; document.title = `${on ? `${ROLES[ui.role]} | ` : ""}Bulk change portal`; $("header").hidden = !on; $("nav").hidden = !on;
+  $("#clock").textContent = clock();
+  $("#page").textContent = ROLES[ui.role] || ""; $("#me").textContent = ui.me;
+  $("#tabs").innerHTML = !on ? "" : tabs().map(([k, t]) => `<button data-act="tab" data-id="${k}"${ui.tab === k ? ' aria-current="page"' : ""}>${t}</button>`).join("");
+  $("#view").innerHTML = !on ? VIEWS.start() : q ? detail(q) : VIEWS[ui.tab]();
+  if (q && canEdit(q)) paint(q);
+  if (focus) { $("#view h1")?.focus({ preventScroll: true }); scrollTo(0, 0); }
+  save();
+}
+// ---------- sheets as CSV ----------
+const q1 = x => /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x;
+function toCsv(q) { const cols = q.rows.length ? usedCols(q) : columnsFor(q.action), add = q.action === "Add"; return [["Action", "Record", ...(add ? [] : ["Record ID", "Extract date"]), ...cols.map(k => F[k])], ...q.rows.map(r => [q.action, r.type, ...(add ? [] : [r.id, q.extractAt]), ...cols.map(k => r.v[k] ?? "")])].map(l => l.map(x => q1(String(x))).join(",")).join("\r\n"); }
+function parseCsv(t) { const out = [[]]; let c = "", inQ = false; t = t.replace(/^\ufeff/, ""); for (let i = 0; i < t.length; i++) { const x = t[i]; if (inQ) { if (x === '"') { if (t[i + 1] === '"') { c += x; i++; } else inQ = false; } else c += x; } else if (x === '"') inQ = true; else if (x === ",") { out.at(-1).push(c); c = ""; } else if (x === "\n") { out.at(-1).push(c); c = ""; out.push([]); } else if (x !== "\r") c += x; } out.at(-1).push(c); return out.filter(l => l.some(x => x.trim())); }
+function fromCsv(q, text) {
+  const [h, ...lines] = parseCsv(text); if (!h || !lines.length) return ["The file has no rows.", true];
+  const at = n => h.findIndex(x => x.trim().toLowerCase() === n.toLowerCase()), keys = Object.keys(F).filter(k => at(F[k]) >= 0), rt = at("Record"); if (rt < 0) return ["The file needs a Record column that says Site, Device or Circuit.", true];
+  if (lines.length > MAX_ROWS) return [`This sheet has ${lines.length} rows. Split it into sheets of up to ${MAX_ROWS}.`, true];
+  const act = at("Action"), other = act >= 0 && lines.find(l => (l[act] || "").trim() && l[act].trim().toLowerCase() !== q.action.toLowerCase()); if (other) return [`This sheet has rows for ${other[act].trim()}, but this request is for ${q.action}.`, true];
+  const bad = [], rows = []; lines.forEach((l, i) => { const type = TYPES.find(t => t.toLowerCase() === (l[rt] || "").trim().toLowerCase()); if (!type) { bad.push(i + 1); return; } rows.push({ type, id: (l[at("Record ID")] || "").trim(), v: Object.fromEntries(keys.map(k => [k, (l[at(F[k])] || "").trim()])), approved: false, loaded: false, res: { status: "Pass", msgs: [] } }); });
+  if (bad.length) return [`Nothing was uploaded. Row ${bad.join(", ")}: the Record column must say Site, Device or Circuit.`, true];
+  const d = at("Extract date"), dates = d < 0 ? [] : lines.map(l => (l[d] || "").trim()).filter(x => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(x)).sort();
+  if (q.action === "Amend" && dates.length < lines.length) return ["Nothing was uploaded. Every row needs the Extract date that came with the sheet, in the form 2026-12-10T09:00.", true];
+  if (dates.length) q.extractAt = dates[0]; q.rows = rows; applyChecks(db, q); return [`Uploaded ${plural(rows.length, "row")} and checked every one.`, false];
+}
+const B = (type, id, v) => ({ type, id, v, approved: false, loaded: false, res: { status: "Pass", msgs: [] } });
+const SAMPLE = {
+  Amend: () => [B("Circuit", "CT-301", { speed: "1000" }), B("Circuit", "CT-302", { speed: "fast" }), B("Site", "ST-101", { postcode: "BS1" }), B("Circuit", "", { speed: "200" }), B("Device", "DV-203", { serial: "SN 100" }), B("Device", "DV-203", { model: "Router R400" }), B("Circuit", "CT-306", { speed: "100" }), B("Circuit", "CT-307", { speed: "100" }), B("Device", "DV-999", { serial: "SN1" })],
+  Add: () => [B("Site", "", { name: "Cardiff shop", address: "8 Market Road, Cardiff", postcode: "CF10", country: "United Kingdom" }), B("Device", "", { site: "ROW 1", model: "Router R200", serial: "SN90200" }), B("Circuit", "", { site: "ROW 1", device: "ROW 2", contract: "CN-501", speed: "100", live: "2027-01-18" }), B("Device", "", { site: "ST-101", model: "Switch S24", serial: "" }), B("Circuit", "", { site: "ST-102", device: "DV-201", contract: "CN-777", speed: "50", live: "2027-01-18" })],
+  Cease: () => [B("Site", "ST-102", { cease: "2026-12-18", reason: "Site closing" }), B("Circuit", "CT-302", { cease: "2026-11-15", reason: "Service replaced" }), B("Circuit", "CT-301", { cease: "2026-12-18", reason: "Customer request" }), B("Circuit", "CT-308", { cease: "2026-12-18", reason: "" })],
+  Reopen: () => [B("Circuit", "CT-308", { reason: "Customer staying" }), B("Circuit", "CT-307", { reason: "Ceased by mistake" }), B("Circuit", "CT-301", { reason: "Customer staying" })],
+};
+// ---------- what the buttons do ----------
+const result = (err, ok) => { say(err || ok, !!err); draw(!err); if (err) scrollTo(0, 0); };
+const ACT = {
+  in: d => { ui = { ...OUT, role: d.id, me: d.who }; location.hash = SLUG[d.id]; say(""); draw(true); }, out: () => { ui = { ...OUT }; location.hash = ""; say(""); draw(true); },
+  tab: d => { ui.tab = d.id; ui.open = ""; say(""); draw(true); }, open: d => { ui.open = d.id; say(""); draw(true); }, close: () => { ui.open = ""; say(""); draw(true); },
+  next: () => { const t = nextDay(db); say(`It is now ${clock()}.${t.length ? `\n${t.join(". ")}.` : ""}`); draw(); },
+  reset: () => { if (confirm("Put everything back to the first day? Your changes in this portal will go.")) { fresh(); location.hash = ""; say("Everything is back to the first day."); draw(true); } },
+  addrow: (d, q) => { q.rows.push(B(d.type, "", d.type === "Circuit" ? { contract: db.accounts[q.account].contract } : d.type === "Site" ? { country: "United Kingdom" } : {})); draw(); },
+  pick: (d, q) => { const ids = [...document.querySelectorAll("[name=pick]:checked")].map(x => x.value); if (!ids.length) return say("Tick at least one record first.", true); if (!q.rows.length) q.extractAt = db.now; ids.forEach(id => q.rows.push(B(db.records[id].type, id, {}))); say(""); draw(); },
+  drop: (d, q) => { dropRows(q, [q.rows[+d.i]]); draw(); }, sample: (d, q) => { q.rows = SAMPLE[q.action](); q.extractAt = db.now; say("This sheet has mistakes in it. Each one shows its reason."); draw(); },
+  extract: (d, q) => { q.extractAt = db.now; q.rows.forEach(r => { if (!r.loaded && r.res.status === "Failed") editRow(q, r, me()); }); say("The sheet now uses an extract taken now. Check that the values still make sense."); draw(); },
+  aside: (d, q) => { const n = setAside(db, q, me()); say(`${plural(n, "row")} set aside. Raise ${n === 1 ? "it" : "them"} again when you have the right details.`); draw(); },
+  send: (d, q) => { const e = submit(db, q, me()); result(e, q.stage === "Skip" ? `Sent. ${holder(db, q)} looks at the skipped check first.` : `Sent to ${q.approver} for approval.`); },
+  skip: (d, q) => { const e = askSkip(db, q, q.rows[+d.i], $(`#skip-${d.i}`).value); if (e) { say(e, true); $(`#skip-${d.i}`).focus(); } else { say(""); draw(); } }, skipyes: (d, q) => result(decideSkip(db, q, me(), true), "Agreed. The account manager can see it now."), skipno: (d, q) => { const x = $(`#nope-${d.id}`), e = decideSkip(db, q, me(), false, x.value); if (e) { say(e, true); x.focus(); } else result("", `Sent back to ${q.by}.`); },
+  csv: (d, q) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([toCsv(q)], { type: "text/csv" })); a.download = `${q.id}-${q.action.toLowerCase()}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }, upload: () => $("#file").click(),
+  yes: (d, q) => result(decide(db, q, me(), true), q.analyst ? "Approved." : `Approved. ${holder(db, q)} can now give it to an analyst.`), no: (d, q) => { const w = $("#why").value, e = decide(db, q, me(), false, w); if (e) { say(e, true); $("#why").focus(); } else result("", `Rejected. ${q.by} can see your reason.`); },
+  assign: (d, q) => { const a = $(`#to-${d.id}`).value; result(assign(db, q, me(), a), `${name(q)} is now with ${a}.`); }, chase: (d, q) => { const p = $(`#chase-${d.id}`).value; if (!p) return say("Add an account manager or deputy first.", true); result(askAgain(db, q, me(), p), `Asked ${p} again.`); },
+  load: (d, q) => { const b = q.unconfirmed || 0, e = load(db, q, me()), lost = (q.unconfirmed || 0) - b; if (!e && lost) { say(`Loaded, but ${plural(lost, "row")} didn't save. The read-back caught it.`, true); draw(true); } else result(e, "Loaded. Every record was read back and matches the sheet."); },
+  again: (d, q) => { const r = q.rows[+d.n - 1], e = load(db, q, me(), r); result(e || (r.res.status === "Loaded" ? "" : "It still doesn't match."), "Loaded and confirmed."); }, back: (d, q) => result(sendBack(db, q, me()), `Sent back to ${q.by}.`),
+  undo: (d, q) => { askUndo(db, q, me()); result("", `Asked. ${holder(db, q)} has to agree first.`); }, undoyes: (d, q) => { const e = decideUndo(db, q, me(), true); result(e, q.log.at(-1).text + "."); }, undono: (d, q) => { result(decideUndo(db, q, me(), false), "The load stays as it is."); },
+  away: () => { const on = !db.away; result(setAway(db, me(), on), on ? `${db.backup} has everything that needs you until you are back.` : "Welcome back. New requests come to you again."); }, savebackup: () => { const p = $("#backup").value; result(setBackup(db, me(), p), `${p} is now the admin's backup.`); },
+  saveowner: d => { const o = $(`#owner-${d.id}`).value, p = $(`#deputy-${d.id}`).value; result(setPeople(db, d.id, o, p, me()), `Saved for ${db.accounts[d.id].name}.`); },
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b || b.disabled) return; ACT[b.dataset.act](b.dataset, req(b.dataset.id) || req(ui.open)); });
+document.addEventListener("submit", e => { if (e.target.id !== "start") return; e.preventDefault(); const f = new FormData(e.target), q = newRequest(db, { by: me(), account: f.get("account"), action: f.get("action"), title: f.get("title").trim(), rows: [] }); ui.open = q.id; ui.tab = "mine"; say(""); draw(true); });
+document.addEventListener("change", async e => {
+  const x = e.target, q = req(ui.open);
+  if (x.dataset.set) { ui[x.dataset.set] = x.value; draw(); }
+  else if (x.id === "file" && x.files[0]) { const [t, bad] = fromCsv(q, await x.files[0].text()); say(t, bad); draw(); }
+  else if (x.dataset.k && q) { const r = q.rows[+x.dataset.i]; if (x.dataset.k === "id") r.id = x.value.trim(); else r.v[x.dataset.k] = x.value.trim(); const had = !!r.skip; editRow(q, r, me()); applyChecks(db, q); if (had) draw(); else { paint(q); save(); } }
+});
+// Each role has its own address. Opening someone else's asks for a sign-in, and never shows their page.
+function route() {
+  const r = asked(); if (r === ui.role) return;
+  ui = { ...OUT }; say(r ? `That page is for the ${ROLES[r].toLowerCase()}. Sign in as the ${ROLES[r].toLowerCase()} to open it.` : ""); draw(true);
+}
+addEventListener("hashchange", route);
+addEventListener("storage", e => { if (e.key !== KEY || !e.newValue) return; db = JSON.parse(e.newValue); if (!req(ui.open)) ui.open = ""; hold = true; draw(); hold = false; });
+if (asked() === ui.role) draw(); else route();
+</script></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk data changes case study | Manali Aranke</title><meta name="description" content="Business analyst case study in telecom: bulk changes to customer records, from discovery to go-live, with a business case, requirements, a working portal, user stories, UAT test cases and a release plan.">
+<link rel="canonical" href="https://manaliaranke.vercel.app/bulk-changes/"><meta property="og:type" content="website"><meta property="og:title" content="Bulk data changes case study | Manali Aranke"><meta property="og:description" content="Business analyst case study in telecom: bulk changes to customer records, from discovery to go-live, with a business case, requirements, a working portal, user stories, UAT test cases and a release plan."><meta property="og:url" content="https://manaliaranke.vercel.app/bulk-changes/"><meta property="og:image" content="https://manaliaranke.vercel.app/img/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102f27">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=2f6b0779"></head>
+<body data-root="../"><a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="me" href="../">Manali Aranke</a><a class="hide" href="../#about">About</a><a class="hide" href="../#services">Services</a><a class="hide" href="../#experience">Experience</a><a class="hide" href="../#work">Projects</a><a class="hide wide" href="../#education">Education</a><a class="hide wide" href="../#testimonials">Testimonials</a><a href="#contact">Contact</a><a class="btn" href="../files/Manali_Aranke_CV.pdf">CV</a></div></header>
+<main id="main"><noscript><p>The charts on this page need JavaScript. The text works without it.</p></noscript>
+<section class="band plum chero"><div class="wrap"><div class="ctop"><div>
+<span class="role" style="background:#fff;color:var(--brand)">Business analyst</span>
+<h1 style="max-width:16ch">Catch the mistake before it loads</h1>
+<p class="lead">Sometimes a telecom provider has to change hundreds of customer records at once, and a spreadsheet goes round by email. The report says most of these requests are on time. Counted from the day someone asked, most of them are late.</p>
+</div>
+<div class="fig"><h4>Done within 4 working days of being raised</h4><strong>12 of 40</strong><table><tr><td>Counted from when an analyst gets it, as the report does</td><td class="nb">25 of 40</td></tr><tr><td>Sent back at least once</td><td class="nb">16 of 40</td></tr><tr><td>Late mainly because of the sheet</td><td class="nb">14 of 28</td></tr></table></div></div>
+<ul class="facts"><li><b>Project</b>A made-up telecom provider, with 40 sample requests I wrote to test how the problem should be measured</li><li><b>What's here</b>A working portal, 23 requirements, 20 user stories, 53 test cases and a go-live plan</li><li><b>Why this one</b>One bad row can end up in a wrong bill, a slow repair or a failed order. The company, the records and the rules are all made up.</li></ul>
+</div></section>
+<section class="short"><div class="wrap"><div><h2>The problem</h2><p>Nobody checks the sheet until an analyst opens it. Approval waits on one person, and that wait never shows up in a report.</p></div><div><h2>What I decided</h2><p>Check every row three times: at upload, just before the load and just after it. Start the clock when the request is raised.</p></div><div><h2>What it shows</h2><p>All 53 test cases pass in the working portal. It still needs sign-in, emails and real users before anyone could go live.</p></div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>Four people, four pages</h2>
+<p style="margin-top:14px">The portal is for the provider's own staff. Each person signs in to a page that only has their work on it, and can't open anyone else's. This version has no passwords, so you can sign in as all four. Nothing you do is sent anywhere.</p>
+<div class="btns" style="margin:18px 0 30px"><a class="btn" href="../bulk-changes/portal.html">Open the portal</a><a class="btn" href="../bulk-changes/explainer.html">See every screen</a></div>
+<div class="shots">
+<figure><img src="../img/bulk-requests.png" width="1200" height="900" loading="lazy" alt="The requester's page, a list of requests with the stage and who has each one"><figcaption><b>Requester.</b> Every request they raised, the stage it's at and who has it now.</figcaption></figure>
+<figure><img src="../img/bulk-inbox.png" width="1200" height="900" loading="lazy" alt="The account manager's page, with two requests and the first few changes in each"><figcaption><b>Account manager.</b> The requests waiting for their decision, with the first few changes.</figcaption></figure>
+<figure><img src="../img/bulk-dashboard.png" width="1200" height="900" loading="lazy" alt="The admin's page, with four totals and the requests that need the admin"><figcaption><b>Admin.</b> The whole queue, with the requests that can't move at the top.</figcaption></figure>
+<figure><img src="../img/bulk-queue.png" width="1200" height="900" loading="lazy" alt="The analyst's page, with the rows that are ready or held and the days left"><figcaption><b>Analyst.</b> What can load now, what is holding the rest up and how many days are left.</figcaption></figure>
+</div>
+<h3 style="margin:40px 0 16px">Two mistakes it catches</h3>
+<div class="shots">
+<figure><img src="../img/bulk-sheet.png" width="1650" height="822" loading="lazy" alt="The sheet with row 1 ready and row 2 failed, with the reason under the row"><figcaption><b>Before it is sent.</b> A row with "fast" as the speed fails and says why. The sheet can't be sent until it's fixed.</figcaption></figure>
+<figure><img src="../img/bulk-readback.png" width="1650" height="669" loading="lazy" alt="One row loaded and one row not confirmed, because the record still shows the old speed"><figcaption><b>After it loads.</b> The load said it worked. Reading the record back shows that one row didn't change.</figcaption></figure>
+</div></div></section>
+
+<section class="band pink"><div class="wrap">
+<h2>How the process changes</h2>
+<p style="margin-top:14px">Now, each problem turns up a step or two after it was made. The red notes mark them.</p>
+<div class="map scroll" tabindex="0"><img src="../img/bulk-process-now.png" width="3393" height="1003" loading="lazy" alt="Map of the current process across requester, account manager, change desk and analyst, with the problem at each step"></div>
+<p style="margin-top:34px">In the new process the portal finds the first three problems before an analyst opens the request. The fourth can only be found after the load, so each record is read back.</p>
+<div class="map scroll" tabindex="0"><img src="../img/bulk-process-new.png" width="4093" height="1254" loading="lazy" alt="Map of the new process, with checks at upload, before the load and after it"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The decisions that took some thinking</h2>
+<div class="scroll" tabindex="0" style="margin-top:16px"><table style="min-width:820px"><thead><tr><th style="width:22%">Question</th><th style="width:39%">What I chose</th><th>What it costs</th></tr></thead><tbody>
+<tr><td><b>Some rows are wrong. Do the rest load?</b></td><td>Yes, unless they depend on a wrong one. A new circuit waits for its new site. A closing site loads all at once or not at all.</td><td>A request can stay open for days with half its rows done.</td></tr>
+<tr><td><b>Nobody replies. Can it go ahead?</b></td><td>No. It moves to a deputy after 1 working day, and to the admin after 1 more. It's never approved by itself.</td><td>Two of the four days can go on waiting.</td></tr>
+<tr><td><b>Can the person who asks also approve?</b></td><td>No. Nobody who raises requests can be an account manager, and each role has its own page.</td><td>An account manager who spots a mistake has to ask a requester to raise the change.</td></tr>
+<tr><td><b>A value fails a check but is right. Then what?</b></td><td>Only a postcode or serial number format can be skipped. The admin and the account manager both have to agree.</td><td>Two people look at something that may be fine.</td></tr>
+<tr><td><b>Who takes over when the admin is away?</b></td><td>One analyst is always the backup, and only acts while the admin is marked as away.</td><td>If the admin forgets to mark it, requests wait.</td></tr>
+<tr><td><b>The whole load was a mistake. Can it be undone?</b></td><td>Yes, if the admin agrees. Records that have changed since the load are left alone.</td><td>Someone has to fix those by hand.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band pink"><div class="wrap two">
+<div><h2>Requirements</h2><p style="margin-top:14px">Three of the 20 user stories.</p><div style="margin-top:18px">
+<details class="story" open><summary>See everything that is wrong with a row while the sheet is still open (Must)</summary><p>As a requester, I want to see everything that is wrong with a row while the sheet is still open, so that I can fix it before anyone else is involved.</p><ul><li>Given a row with more than one mistake, when it is checked, then every mistake shows at once, with the reason.</li><li>Given at least one failed row, when I look at the Send button, then I cannot use it.</li><li>Given an amend with some fields left blank, when it loads, then the blank fields stay as they were, and CLEAR empties the access notes.</li></ul></details>
+<details class="story"><summary>Have each record read back after the load (Must)</summary><p>As an analyst, I want to have each record read back after the load, so that &quot;loaded&quot; means the record has really changed.</p><ul><li>Given every record matches the sheet, when the load finishes, then every row says Loaded and the request is done.</li><li>Given a record did not change, when the load finishes, then the row says Not confirmed and shows the value it still has.</li><li>Given a row that is not confirmed, when I load it again and it matches, then it says Loaded and the request is done.</li></ul></details>
+<details class="story"><summary>Close or reopen a site and everything on it as one step (Must)</summary><p>As an analyst, I want to close or reopen a site and everything on it as one step, so that a site is never left half closed.</p><ul><li>Given one record on a closing site has an open order, when I open the request, then the whole site waits, and I see which row is holding it up.</li><li>Given that order closes, when I load the request, then every record on the site is ceased together.</li><li>Given a closing site still has live records that are not in the sheet, when the sheet is checked, then the row fails and names them.</li></ul></details>
+</div></div>
+<div><h2>Tests</h2><p style="margin-top:14px">I wrote 53 test cases. A script ran them through the portal's own buttons on 27 December 2026, and all 53 passed. Then I broke ten rules on purpose, and the tests caught all ten.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Four of them</th><th>What happened</th><th>Result</th></tr></thead><tbody>
+<tr><td>A lost save is caught and put right</td><td>One line still showed 100, not 200. Loading it again fixed it.</td><td><span class="tag Pass">Pass</span></td></tr>
+<tr><td>One open order holds the whole site</td><td>Order 88213 held all four rows, and the Load button was off.</td><td><span class="tag Pass">Pass</span></td></tr>
+<tr><td>Nobody can both raise and approve</td><td>No name was on both lists, and the account manager had no way to raise a request.</td><td><span class="tag Pass">Pass</span></td></tr>
+<tr><td>An undo leaves newer changes alone</td><td>The newer speed, 950, stayed as it was.</td><td><span class="tag Pass">Pass</span></td></tr>
+</tbody></table></div>
+<p style="margin-top:18px">Five of the 64 acceptance criteria can't be tested yet, because this version leaves out emails, approval for extracts, the monthly report and undo for chosen rows.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>What it's worth</h2><p style="margin-top:14px">Checking sheets by eye, fixing them, chasing approvals and looking records up takes about 130 hours a month in the sample. The portal would cut that to about 33.</p>
+<p>At £30 an hour, less £400 a month to run it, a build has to cost under £60,000 to pay back in two years. If it only saves half the hours, the limit drops to £25,000.</p>
+<p>The hours, the rate and the running cost are my assumptions. They sit in the workbook, so real figures can replace them.</p></div>
+<div><h2>Going live</h2><p style="margin-top:14px">Not everything has to be there on day one. The pilot needs 15 of the 23 requirements.</p>
+<table style="margin-top:6px"><thead><tr><th>Step</th><th>Who</th><th>What opens</th></tr></thead><tbody><tr><td>1</td><td>One account</td><td>Changing existing records</td></tr><tr><td>2</td><td>Five accounts</td><td>Adding, ceasing and reopening</td></tr><tr><td>3</td><td>Every account</td><td>Skipped checks, late edits and the monthly report</td></tr></tbody></table>
+<p style="margin-top:18px">Planning this showed me a gap. No requirement said the account manager gets told when there's something to approve, so I added one.</p></div>
+</div></section>
+
+<section class="band pink"><div class="wrap two">
+<div><h2>Take the documents</h2><ul class="docs">
+<li><a href="../files/bulk-changes-discovery.docx" download>Discovery</a> (Word): the problem, the people, the causes and the rules</li>
+<li><a href="../files/bulk-changes-business-case.docx" download>Business case</a> (Word): four options and what a build is worth</li>
+<li><a href="../files/bulk-changes-requirements.docx" download>Requirements</a> (Word): 23 requirements, 14 checks and 27 rules</li>
+<li><a href="../files/bulk-changes-requirements-pack.xlsx" download>Requirements workbook</a> (Excel): traceability and the savings model with live formulas</li>
+<li><a href="../files/bulk-changes-stories-and-tests.xlsx" download>Stories and tests</a> (Excel): each requirement linked to its stories and test results</li>
+<li><a href="../files/bulk-changes-release-and-training.docx" download>Release and training</a> (Word): the go-live plan, release notes and quick guides</li>
+</ul>
+<h3 style="margin-top:30px">Limits</h3><ul style="margin-top:10px"><li>One interview is done, and I answered it myself. The account managers, billing, order management and the inventory team still have to confirm the rules.</li><li>I chose the causes in the sample. It shows how to measure the problem, but it can't show how big it is.</li><li>Moving a record to another site isn't covered. It comes in a later release.</li></ul></div>
+<nav class="next" aria-label="Other case studies"><h2 style="margin-bottom:18px">More case studies</h2><a href="../store-waste/">One store wastes twice as much food as the rest<span>Business analyst</span></a><a href="../customer-churn/">Which customers should a retention team call first?<span>Product analyst</span></a><a href="../audit-kit/">A project status that nobody can argue with<span>Program manager</span></a></nav>
+</div></section>
+<style>.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.shots figure{margin:0}.shots img{border:1px solid var(--edge);border-radius:12px;width:100%;height:auto;background:#fff;padding:10px}.shots figcaption{margin-top:10px;font-size:16px;max-width:60ch}.docs{list-style:none;padding:0;margin:18px 0 0}.docs li{max-width:none;margin:0;padding:12px 0;border-top:1px solid #dcd3bd}.docs a{font-weight:600}@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}}</style>
+</main>
+<footer class="band plum sec" id="contact"><div class="wrap"><h2>Get in touch</h2>
+<div class="reach"><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><div><span>Email</span><a href="mailto:manali.aranke56@gmail.com">manali.aranke56@gmail.com</a></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/manaliaranke">linkedin.com/in/manaliaranke</a></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><span>Location</span>Nagpur, India. Open to relocating</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><div><span>Open to</span>Business Analyst, Product Analyst and Program Manager roles</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><span>Notice period</span>15 days or less</div></li>
+</ul>
+<div class="btns"><a class="btn on" href="mailto:manali.aranke56@gmail.com">Email me</a><a class="btn" href="../files/Manali_Aranke_CV.pdf">Download CV (PDF)</a></div></div>
+<p class="copy">&copy; 2026 Manali Aranke</p></div></footer>
+<script defer src="../js/base.js?v=2f6b0779"></script>
+</body></html>

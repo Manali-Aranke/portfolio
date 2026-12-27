@@ -1,5 +1,5 @@
 <!-- title: Manali Aranke | AI Business Analyst & Process Consultant -->
-<!-- desc: Business analyst and process consultant with 6+ years in telecom and retail in India and the UK, and projects in healthcare, BFSI, payments, cards and wealth management. Eleven projects, with the numbers and what I would do differently. -->
+<!-- desc: Business analyst and process consultant with 6+ years in telecom and retail in India and the UK, and projects in healthcare, BFSI, payments, cards and wealth management. Twelve projects, with the numbers and what I would do differently. -->
 <!-- js: base.js,store.js,home.js -->
 <section class="hero plum"><div class="hwrap">
 <div class="say">
@@ -73,6 +73,13 @@
 <ul class="chips"><li>Business case</li><li>BRD / FRD</li><li>User stories</li><li>UAT test cases</li><li>Go-live plan</li><li class="num">25 vs 12 of 40</li></ul>
 <a class="go" href="bulk-changes/">Open the case study</a></div></article>
 
+<article class="card"><div class="pic shot"><h4>The systems an order passes through</h4><img src="img/fibre-systems.png" width="1453" height="779" loading="lazy" alt="Diagram made in draw.io. The catalogue and CRM feed order management, which holds one order number, one status and the stuck-orders queue. Order management sends work to the network company and to provisioning, provisioning updates inventory, and order management starts billing."></div>
+<div class="in"><p class="tags"><span class="role">Telecom</span><span class="role alt">Business analyst</span></p>
+<h3>Fibre broadband: from order to working line</h3>
+<p class="txt"><b>Problem:</b> A broadband order passes through five teams, and each keeps its own record. When an order stops, nobody notices until the customer phones. <b>Decision:</b> Give every stage a time limit and an owner, and send any order past its limit to one queue with a reason. <b>Role:</b> Mapped the process before and after, wrote the BRD and FRD with 14 requirements, 8 user stories and 20 test cases, and linked each requirement to its tests. <b>Outcome:</b> On a sample of 24 open orders, the queue finds 10 past their limit. Four of them are at the same step, where the line is ordered but there's no visit date. <b>What I would change:</b> Set the limits from past orders. The ones here are a judgement.</p>
+<ul class="chips"><li>BRD / FRD</li><li>BPMN process maps</li><li>Traceability matrix</li><li>BSS / OSS</li><li>UAT test cases</li><li class="num">10 of 24 late</li></ul>
+<a class="go" href="fibre-order/">Open the case study</a></div></article>
+
 <article class="card"><div class="pic"><h4>Customers who left, by risk score</h4><div class="cols" role="img" aria-label="0 to 2 points 5.8%, 3 to 4 points 16.8%, 5 to 6 points 38.5%, 7 to 8 points 66.8%"><div><em>5.8%</em><i style="height:8.7%"></i><span>0 to 2</span></div><div><em>16.8%</em><i style="height:25.1%"></i><span>3 to 4</span></div><div><em>38.5%</em><i style="height:57.6%"></i><span>5 to 6</span></div><div class="on"><em>66.8%</em><i style="height:100%"></i><span>7 to 8</span></div></div></div>
 <div class="in"><p class="tags"><span class="role">Telecom</span><span class="role alt">Product analyst</span></p>
 <h3>Which customers should a retention team call first?</h3>
@@ -140,9 +147,7 @@
 <ul class="chips"><li>Fact checking</li><li>Claim log</li><li>Sample size rules</li><li>Review analysis</li><li class="num">5 of 6 facts not supported</li></ul>
 <a class="go" href="https://github.com/Manali-Aranke/retention-case-study">Open the project on GitHub</a></div></article>
 
-<article class="card"><div class="pic shot"><h4>From the 2022 Jupyter notebook</h4><pre># Using SelectFromModel with lasso for selecting best features.
-feature_sel_model = SelectFromModel(Lasso(alpha=0.005, random_state=0))
-feature_sel_model.fit(X_train, y_train)</pre><img src="img/house-prices-notebook-heatmap.png" width="1100" height="786" loading="lazy" alt="Correlation heatmap from a Jupyter notebook for eleven numeric columns of the house sales data. Living area has the strongest link with sale price, at 0.71."></div>
+<article class="card"><div class="pic shot"><h4>From the 2022 Jupyter notebook</h4><img src="img/house-prices-notebook-heatmap.png" width="1100" height="786" loading="lazy" alt="Correlation heatmap from a Jupyter notebook for eleven numeric columns of the house sales data. Living area has the strongest link with sale price, at 0.71."></div>
 <div class="in"><p class="tags"><span class="role">Property</span><span class="role alt">Data analyst</span></p>
 <h3>House prices: the 99% model scores 88% on unseen houses</h3>
 <p class="txt"><b>Problem:</b> The 2022 coursework report gave the best model's accuracy as 99%. That score was measured on houses the model had already seen. <b>Decision:</b> Re-run the notebook step by step and score every model on the 438 houses held back from training. <b>Role:</b> Built the original in a Jupyter notebook for an MSc assignment in 2022, with pandas, seaborn, scikit-learn and XGBoost. It runs from missing values through feature selection to three models. The code and the heatmap are from that notebook. The re-check came in 2026. <b>Outcome:</b> On unseen houses XGBoost scores 0.876, behind gradient boosting at 0.890. A typical estimate misses the sale price by 7% to 8%. <b>What I would change:</b> Learn every preparation step from the training rows only, and compare the median prediction with the median sale price before trusting a score.</p>

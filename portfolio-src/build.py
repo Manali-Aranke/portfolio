@@ -10,6 +10,12 @@ for f in (SRC/'static'/'img').glob('*.*'): shutil.copy(f,OUT/'img'/f.name)
 for a,b in (('store-sales-waste-dashboard','store-waste'),('telecom-churn-case-study','customer-churn'),('project-audit-readiness-kit','audit-kit')):
     shutil.copy(KIT/a/'process.png',OUT/'img'/f'process-{b}.png')
 for a,b in (('sales_waste','sales-waste'),('stores','stores'),('products','products')): shutil.copy(KIT/'store-sales-waste-dashboard/data'/f'{a}.csv',OUT/'files'/f'store-{b}.csv')
+BULK=KIT/'bulk-data-changes'; PAGE=OUT/'bulk-changes'
+for f in (BULK/'page-pictures').glob('*.png'): shutil.copy(f,OUT/'img'/f'bulk-{f.name}')
+for a in ('process-now','process-new'): shutil.copy(BULK/f'{a}.png',OUT/'img'/f'bulk-{a}.png')
+for a in ('discovery.docx','business-case.docx','requirements.docx','requirements-pack.xlsx','stories-and-tests.xlsx','release-and-training.docx'): shutil.copy(BULK/a,OUT/'files'/f'bulk-changes-{a}')
+shutil.copytree(BULK/'screens',PAGE/'screens',dirs_exist_ok=True)
+for a in ('portal.html','explainer.html'): shutil.copy(BULK/a,PAGE/a)
 v=hashlib.md5(b''.join(p.read_bytes() for p in sorted((SRC/'static').rglob('*')) if p.is_file())).hexdigest()[:8]
 for p in sorted((SRC/'pages').glob('*.html')):
     s=p.read_text(encoding='utf-8'); meta=dict(re.findall(r'<!-- (title|desc|js): (.*?) -->',s)); body=re.sub(r'<!-- (title|desc|js): .*? -->\n','',s)

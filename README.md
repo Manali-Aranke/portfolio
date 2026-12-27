@@ -2,7 +2,7 @@
 
 AI Business Analyst and Process Consultant. 6+ years of business analysis, process redesign and executive reporting in telecom and retail across India and the UK.
 
-This repository holds my portfolio site and the working files behind its four case studies.
+This repository holds my portfolio site and the working files behind its five case studies.
 
 **Live site:** https://manaliaranke.vercel.app
 
@@ -12,12 +12,13 @@ This repository holds my portfolio site and the working files behind its four ca
 |---|---|---|---|
 | [One store wastes twice as much food as the rest](https://manaliaranke.vercel.app/store-waste/) | Business analyst | Which stores and product lines waste the most, and what should a store manager see on a Monday? | [store-sales-waste-dashboard](portfolio-files/store-sales-waste-dashboard) |
 | [Catch the mistake before it loads](https://manaliaranke.vercel.app/bulk-changes/) | Business analyst | How can hundreds of customer records change at once without a mistake turning up days later? | [bulk-data-changes](portfolio-files/bulk-data-changes) |
+| [Find the stuck broadband order before the customer calls](https://manaliaranke.vercel.app/fibre-order/) | Business analyst | Which open orders are past their time limit, why, and which team has to fix each one? | [fibre-order-to-activation](portfolio-files/fibre-order-to-activation) |
 | [Which customers should a retention team call first?](https://manaliaranke.vercel.app/customer-churn/) | Product analyst | Who is most likely to leave, and what one offer should the team make? | [telecom-churn-case-study](portfolio-files/telecom-churn-case-study) |
 | [A project status that nobody can argue with](https://manaliaranke.vercel.app/audit-kit/) | Program manager | How can every status colour come from a date, an amount or a count? | [project-audit-readiness-kit](portfolio-files/project-audit-readiness-kit) |
 
-Each case study has a before and after process map, user stories with acceptance criteria, and test cases. The store, churn and audit pages run their checks in the browser each time they load. The bulk changes page has a [working portal](https://manaliaranke.vercel.app/bulk-changes/portal.html) to try.
+Each case study has a before and after process map, user stories with acceptance criteria, and test cases. The store, fibre, churn and audit pages run their checks in the browser each time they load. The bulk changes page has a [working portal](https://manaliaranke.vercel.app/bulk-changes/portal.html) to try.
 
-All four are self-initiated. No employer or client data is used.
+All five are self-initiated. No employer or client data is used.
 
 ## Data projects in their own repositories
 
@@ -44,6 +45,7 @@ All four are self-initiated. No employer or client data is used.
 - **Telecom churn:** IBM Telco Customer Churn sample, Apache 2.0 licence. The site uses grouped counts only.
 - **Audit-readiness kit:** a made-up company and project.
 - **Bulk data changes:** a made-up provider, with made-up people, sites and orders.
+- **Fibre broadband orders:** a made-up provider, with made-up orders and time limits. The daily credit for a late start is Ofcom's published rate.
 - **Data projects:** each repository has its own data note.
 
 ## How the site is built

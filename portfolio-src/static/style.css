@@ -341,3 +341,43 @@ footer .reach .btn{color:var(--brand)}footer .reach .btn.on{background:var(--bra
 .btn .arr{width:17px;height:17px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .btn.ico{width:46px;padding:0;justify-content:center}.btn.ico svg{width:19px;height:19px;fill:currentColor}
 .card .pic.shot pre{margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid var(--edge);border-radius:8px;font:12px/1.55 Consolas,Menlo,monospace;color:#1d2b25;white-space:pre-wrap;overflow-wrap:anywhere}
+/* motion: a process map with three things a client said moving through it, kolam lines on the first screen and a rangoli round the contact card. Flat colour only */
+.hero>.hwrap{position:relative}
+#kolam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.run{background:#102f27;padding-block:clamp(32px,3vw,42px)}
+.run .how{max-width:none;margin:10px auto 0;text-align:center;color:#cfdccf;text-wrap:balance}
+.pm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:20px;margin-top:22px}
+.pmmap{position:relative;min-height:460px;border-radius:14px;overflow:hidden}.pmmap svg{position:absolute;inset:0;display:block}
+.pmmap .lane{fill:#174335}.pmmap .lane.me{fill:#23594a}
+.pmmap text{fill:#f2ebdd;font-size:14.5px;font-weight:600}.pmmap .ln{fill:#b9d0b4;font-size:15px}.pmmap .yn{fill:#cfdccf;font-size:14px}
+.pmmap .edge{fill:none;stroke:#7d9c8c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}.pmmap .edge.back{stroke-dasharray:3 6}
+.pmmap .edge.done{stroke:#d8dfd2}.pmmap .edge.on{stroke:var(--k)}
+.pmmap .node rect,.pmmap .node path,.pmmap .node circle{fill:#102f27;stroke:#7d9c8c;stroke-width:2;transition:fill .25s,stroke .25s}.pmmap .end circle{stroke-width:5}
+.pmmap .done rect,.pmmap .done path,.pmmap .done circle{stroke:#d8dfd2}
+.pmmap .on rect,.pmmap .on path,.pmmap .on circle{fill:var(--k);stroke:var(--k)}.pmmap .task text,.pmmap .q text{transition:fill .25s}.pmmap .task.on text,.pmmap .q.on text{fill:#102f27}
+.word{position:absolute;left:0;top:0;z-index:2;visibility:hidden;pointer-events:none;white-space:nowrap;color:#102f27;font-size:14.5px;line-height:1.35;font-weight:700;border-radius:5px;padding:1px 8px}
+.asks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.asks li{--k:#e3c794;margin:0;max-width:none;display:grid}.asks li:nth-child(2){--k:#efb9cd}.asks li:nth-child(3){--k:#b9d0b4}
+.asks li>button,.asks li:not(:has(button)){display:flex;flex-direction:column;width:100%;margin:0;text-align:left;background:#174335;border:0;border-radius:12px;padding:12px 16px 13px;color:#f2ebdd;font-size:16px;font-weight:400;line-height:1.4;transition:background-color .3s}
+.asks li>button:hover,.asks .cur>button{background:#23594a}
+.asks b{display:block;color:#b9d0b4;font-size:14px;font-weight:600}.asks .said+.said{margin-top:5px}
+.asks mark{background:linear-gradient(var(--k),var(--k)) no-repeat 0/100% 100%;color:#102f27;font-weight:600;border-radius:5px;padding:1px 5px;margin-right:2px;white-space:nowrap;transition:background-size .4s,color .4s}
+.asks .wait mark{background-size:0 100%;color:inherit}
+.asks .now{display:block;margin-top:auto;padding-top:8px;min-height:calc(2.8em + 8px);color:var(--k);font-weight:600;font-size:15.5px;text-wrap:pretty}
+.pmend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:16px}
+#pmBtn{margin:0;background:none;color:#f2ebdd;border:1.5px solid #78947f;border-radius:999px;min-width:112px}#pmBtn:hover{border-color:#e3c794}
+.pm:not(.ready){grid-template-columns:minmax(0,1fr)}.pm:not(.ready) .pmmap{display:none}
+@media(max-width:1040px){.pm{grid-template-columns:minmax(0,1fr)}.pmmap{order:-1;min-height:440px}.pmmap text{font-size:13.5px}.asks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* phone: while it plays, only the quote that is moving shows under the map, so both fit on one screen */
+@media(max-width:700px){.asks{grid-template-columns:minmax(0,1fr)}.pmmap{min-height:500px}.pm{gap:12px}.pmmap text{font-size:13px}.pmmap .ln{font-size:13.5px}.pmmap .yn{font-size:12.5px}.word{font-size:13px;padding:0 6px}
+.playing .asks li{grid-area:1/1;visibility:hidden}.playing .asks li.cur{visibility:visible}
+@media(max-width:350px){.pmmap text,.pmmap .ln{font-size:12px}}}
+footer.band{position:relative;overflow:hidden}footer>.wrap{position:relative}
+.rangoli{position:absolute;left:50%;top:50%;width:1460px;height:1460px;transform:translate(-50%,-50%);pointer-events:none;fill:none}
+.rangoli.half{top:auto;bottom:0;width:min(100%,440px);height:auto;aspect-ratio:2;transform:translateX(-50%)}
+@media(max-width:899px){footer.band:has(.rangoli){padding-bottom:min(54vw,250px)}}
+.rangoli .ink{stroke-width:2;stroke-linejoin:round}
+.rangoli.mwait .ink{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}.rangoli.mwait .dot{opacity:0}
+.rangoli.mgo .ink{stroke-dasharray:1;animation:ink .8s var(--d) ease-out both,pour .5s calc(var(--d) + .55s) ease-out both}
+.rangoli.mgo .dot{animation:fade .3s calc(var(--d) + .2s) both}
+@keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes pour{from{fill-opacity:0}to{fill-opacity:1}}@keyframes fade{from{opacity:0}to{opacity:1}}
